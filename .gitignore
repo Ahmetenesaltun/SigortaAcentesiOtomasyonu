@@ -1,0 +1,30 @@
+## Visual Studio / .NET
+.vs/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.cache
+*.pdb
+*.tmp
+TestResults/
+packages/
+*.nupkg
+.idea/
+
+## DevExpress
+*.licx.bak
+
+## Gizli ayarlar: bağlantı dizesi ve API anahtarı repoya yüklenmesin
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
