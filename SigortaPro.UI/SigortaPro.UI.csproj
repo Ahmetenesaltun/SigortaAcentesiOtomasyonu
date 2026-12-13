@@ -9,6 +9,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Bağlantı dizesi dosyası çıktı klasörüne kopyalanır (repoya girmez) -->
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\SigortaPro.Business\SigortaPro.Business.csproj" />
     <ProjectReference Include="..\SigortaPro.Entities\SigortaPro.Entities.csproj" />
   </ItemGroup>
