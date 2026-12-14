@@ -41,4 +41,24 @@ public class Repository<T> : IRepository<T> where T : class
         Tablo.Remove(entity);
         Context.SaveChanges();
     }
+
+    public void DegisiklikleriGeriAl()
+    {
+        // SaveChanges hata verirse EF Core değişiklikleri hâlâ bekletir;
+        // temizlemezsek sonraki her kaydetme de aynı hatayı verir.
+        foreach (var kayit in Context.ChangeTracker.Entries().ToList())
+        {
+            switch (kayit.State)
+            {
+                case EntityState.Added:
+                    kayit.State = EntityState.Detached;   // eklenmek istenen kaydı unut
+                    break;
+                case EntityState.Modified:
+                case EntityState.Deleted:
+                    kayit.CurrentValues.SetValues(kayit.OriginalValues); // eski değerlere dön
+                    kayit.State = EntityState.Unchanged;
+                    break;
+            }
+        }
+    }
 }

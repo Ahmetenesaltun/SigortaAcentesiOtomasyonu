@@ -14,4 +14,7 @@ public interface IRepository<T> where T : class
     void Ekle(T entity);
     void Guncelle(T entity);
     void Sil(T entity);
+
+    /// <summary>Kaydedilemeyen (hatalı) değişiklikleri bellekten temizler.</summary>
+    void DegisiklikleriGeriAl();
 }
