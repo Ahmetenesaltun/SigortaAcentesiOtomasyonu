@@ -1,0 +1,54 @@
+using DevExpress.Images;
+using DevExpress.XtraBars.Ribbon;
+using SigortaPro.Business.Servisler;
+using SigortaPro.Entities;
+using SigortaPro.UI.Yardimcilar;
+
+namespace SigortaPro.UI.Formlar;
+
+/// <summary>
+/// Uygulamanın ana penceresi: üstte Ribbon menü, altta durum çubuğu.
+/// Müşteri, poliçe, ödeme ve hasar ekranları bu formun içinde sekme olarak açılacak.
+/// </summary>
+public partial class AnaForm : RibbonForm
+{
+    private readonly ServisFabrikasi _servisler;
+    private readonly Personel _personel;
+
+    /// <summary>"Oturumu Kapat" ile kapandıysa true: Program.cs giriş ekranını tekrar açar.</summary>
+    public bool OturumKapatildi { get; private set; }
+
+    public AnaForm(ServisFabrikasi servisler, Personel personel)
+    {
+        InitializeComponent();
+        _servisler = servisler;
+        _personel = personel;
+
+        IkonlariYukle();
+
+        string rolAdi = personel.YoneticiMi ? "Yönetici" : "Personel";
+        lblKullanici.Caption = $"Kullanıcı: {personel.AdSoyad} ({rolAdi})";
+        lblTarih.Caption = DateTime.Today.ToString("dd MMMM yyyy, dddd");
+    }
+
+    /// <summary>DevExpress'in hazır SVG ikonlarını Ribbon butonlarına yerleştirir.</summary>
+    private void IkonlariYukle()
+    {
+        var ikonlar = ImageResourceCache.Default;
+        btnMusteriler.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_customer.svg");
+        btnAraclar.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/icon%20builder/travel_car.svg");
+        btnPoliceler.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_contract.svg");
+        btnOdemeler.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/outlook%20inspired/payment.svg");
+        btnHasarlar.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_attention.svg");
+        btnOturumuKapat.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/xaf/action_exit.svg");
+    }
+
+    private void btnOturumuKapat_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        if (Mesaj.Onay("Oturumu kapatmak istediğinize emin misiniz?"))
+        {
+            OturumKapatildi = true;
+            Close();
+        }
+    }
+}
