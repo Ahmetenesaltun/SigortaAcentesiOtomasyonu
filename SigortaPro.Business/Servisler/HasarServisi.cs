@@ -9,7 +9,7 @@ public class HasarServisi : ServisTemeli<HasarDosyasi>
 {
     private readonly IRepository<Police> _policeRepo;
 
-    public HasarServisi(IRepository<HasarDosyasi> repo, IRepository<Police> policeRepo) : base(repo)
+    public HasarServisi(IRepository<HasarDosyasi> repo, IRepository<Police> policeRepo, Oturum oturum) : base(repo, oturum)
     {
         _policeRepo = policeRepo;
     }

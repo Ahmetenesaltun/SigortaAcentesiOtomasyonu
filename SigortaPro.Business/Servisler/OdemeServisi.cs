@@ -9,7 +9,7 @@ public class OdemeServisi : ServisTemeli<Odeme>
 {
     private readonly IRepository<Police> _policeRepo;
 
-    public OdemeServisi(IRepository<Odeme> repo, IRepository<Police> policeRepo) : base(repo)
+    public OdemeServisi(IRepository<Odeme> repo, IRepository<Police> policeRepo, Oturum oturum) : base(repo, oturum)
     {
         _policeRepo = policeRepo;
     }

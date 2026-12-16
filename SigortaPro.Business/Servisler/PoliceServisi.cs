@@ -15,7 +15,7 @@ public class PoliceServisi : ServisTemeli<Police>
     private readonly IRepository<Odeme> _odemeRepo;
 
     public PoliceServisi(IRepository<Police> repo, IRepository<Musteri> musteriRepo,
-                         IRepository<Arac> aracRepo, IRepository<Odeme> odemeRepo) : base(repo)
+                         IRepository<Arac> aracRepo, IRepository<Odeme> odemeRepo, Oturum oturum) : base(repo, oturum)
     {
         _musteriRepo = musteriRepo;
         _aracRepo = aracRepo;

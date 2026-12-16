@@ -14,10 +14,12 @@ namespace SigortaPro.Business.Servisler;
 public abstract class ServisTemeli<T> where T : class
 {
     protected readonly IRepository<T> Repo;
+    protected readonly Oturum Oturum;
 
-    protected ServisTemeli(IRepository<T> repo)
+    protected ServisTemeli(IRepository<T> repo, Oturum oturum)
     {
         Repo = repo;
+        Oturum = oturum;
     }
 
     /// <summary>Hata mesajlarında kullanılacak kayıt adı (ör. "müşteri").</summary>
@@ -50,6 +52,10 @@ public abstract class ServisTemeli<T> where T : class
 
     public virtual void Sil(int id)
     {
+        // Rol kuralı: kayıt silme yetkisi sadece yöneticidedir.
+        if (!Oturum.YoneticiMi)
+            throw new IsKuraliException("Kayıt silme yetkisi sadece yöneticidedir.");
+
         T entity = Getir(id);
         SilmeKontrolu(entity);
         Calistir(() => Repo.Sil(entity));
@@ -60,7 +66,12 @@ public abstract class ServisTemeli<T> where T : class
         var hatalar = new List<string>();
         Dogrula(entity, hatalar);
         if (hatalar.Count > 0)
+        {
+            // Düzenlenen kaydın bellekte değişen alanlarını eski haline döndür;
+            // yoksa hatalı değerler sonraki bir kaydetmede veritabanına gidebilir.
+            Repo.DegisiklikleriGeriAl();
             throw new DogrulamaException(hatalar);
+        }
     }
 
     /// <summary>Veritabanı işlemini çalıştırır, hata olursa geri alıp anlaşılır mesaj verir.</summary>

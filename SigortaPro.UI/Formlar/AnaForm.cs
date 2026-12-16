@@ -43,10 +43,41 @@ public partial class AnaForm : RibbonForm
         btnOturumuKapat.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/xaf/action_exit.svg");
     }
 
+    /// <summary>
+    /// Generic metot: T türündeki ekran zaten açıksa o sekmeyi öne getirir,
+    /// açık değilse yeni oluşturup ana formun içinde sekme olarak açar.
+    /// </summary>
+    private void FormuAc<T>(Func<T> olustur) where T : Form
+    {
+        T? acikForm = MdiChildren.OfType<T>().FirstOrDefault();
+        if (acikForm is not null)
+        {
+            acikForm.Activate();
+            return;
+        }
+
+        try
+        {
+            T form = olustur();
+            form.MdiParent = this;
+            form.Show();
+        }
+        catch (Exception ex)
+        {
+            Mesaj.Hata(ex);
+        }
+    }
+
+    private void btnMusteriler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        FormuAc(() => new MusteriListeForm(_servisler.Musteri, _personel.YoneticiMi));
+    }
+
     private void btnOturumuKapat_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
     {
         if (Mesaj.Onay("Oturumu kapatmak istediğinize emin misiniz?"))
         {
+            _servisler.Oturum.Kapat();
             OturumKapatildi = true;
             Close();
         }

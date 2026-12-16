@@ -12,7 +12,7 @@ public class AracServisi : ServisTemeli<Arac>
     private readonly IRepository<AracPolicesi> _aracPolicesiRepo;
 
     public AracServisi(IRepository<Arac> repo, IRepository<Musteri> musteriRepo,
-                       IRepository<AracPolicesi> aracPolicesiRepo) : base(repo)
+                       IRepository<AracPolicesi> aracPolicesiRepo, Oturum oturum) : base(repo, oturum)
     {
         _musteriRepo = musteriRepo;
         _aracPolicesiRepo = aracPolicesiRepo;

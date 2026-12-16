@@ -8,7 +8,7 @@ namespace SigortaPro.Business.Servisler;
 /// <summary>Personel ve giriş (login) işlemleri.</summary>
 public class PersonelServisi : ServisTemeli<Personel>
 {
-    public PersonelServisi(IRepository<Personel> repo) : base(repo)
+    public PersonelServisi(IRepository<Personel> repo, Oturum oturum) : base(repo, oturum)
     {
     }
 
@@ -28,6 +28,7 @@ public class PersonelServisi : ServisTemeli<Personel>
         if (personel is null || !SifreYardimcisi.Dogrula(sifre, personel.SifreHash))
             throw new IsKuraliException("Kullanıcı adı veya şifre hatalı.");
 
+        Oturum.Ac(personel);
         return personel;
     }
 

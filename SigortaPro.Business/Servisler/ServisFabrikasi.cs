@@ -13,6 +13,9 @@ public sealed class ServisFabrikasi : IDisposable
 {
     private readonly SigortaDbContext _context;
 
+    /// <summary>Giriş yapan personel (tüm servisler aynı oturumu görür).</summary>
+    public Oturum Oturum { get; } = new();
+
     public PersonelServisi Personel { get; }
     public MusteriServisi Musteri { get; }
     public AracServisi Arac { get; }
@@ -30,12 +33,12 @@ public sealed class ServisFabrikasi : IDisposable
         var policeRepo = new Repository<Police>(_context);
         var odemeRepo = new Repository<Odeme>(_context);
 
-        Personel = new PersonelServisi(new Repository<Personel>(_context));
-        Musteri = new MusteriServisi(musteriRepo, policeRepo);
-        Arac = new AracServisi(aracRepo, musteriRepo, new Repository<AracPolicesi>(_context));
-        Police = new PoliceServisi(policeRepo, musteriRepo, aracRepo, odemeRepo);
-        Odeme = new OdemeServisi(odemeRepo, policeRepo);
-        Hasar = new HasarServisi(new Repository<HasarDosyasi>(_context), policeRepo);
+        Personel = new PersonelServisi(new Repository<Personel>(_context), Oturum);
+        Musteri = new MusteriServisi(musteriRepo, policeRepo, Oturum);
+        Arac = new AracServisi(aracRepo, musteriRepo, new Repository<AracPolicesi>(_context), Oturum);
+        Police = new PoliceServisi(policeRepo, musteriRepo, aracRepo, odemeRepo, Oturum);
+        Odeme = new OdemeServisi(odemeRepo, policeRepo, Oturum);
+        Hasar = new HasarServisi(new Repository<HasarDosyasi>(_context), policeRepo, Oturum);
     }
 
     /// <summary>Veritabanına ulaşılabiliyor mu? (Açılışta kontrol için)</summary>

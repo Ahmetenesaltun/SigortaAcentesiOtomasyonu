@@ -10,7 +10,7 @@ public class MusteriServisi : ServisTemeli<Musteri>
 {
     private readonly IRepository<Police> _policeRepo;
 
-    public MusteriServisi(IRepository<Musteri> repo, IRepository<Police> policeRepo) : base(repo)
+    public MusteriServisi(IRepository<Musteri> repo, IRepository<Police> policeRepo, Oturum oturum) : base(repo, oturum)
     {
         _policeRepo = policeRepo;
     }

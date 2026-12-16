@@ -62,6 +62,7 @@ namespace SigortaPro.UI.Formlar
             btnMusteriler.Id = 1;
             btnMusteriler.Name = "btnMusteriler";
             btnMusteriler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnMusteriler.ItemClick += btnMusteriler_ItemClick;
             // 
             // btnAraclar
             // 
