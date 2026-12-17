@@ -70,6 +70,7 @@ namespace SigortaPro.UI.Formlar
             btnAraclar.Id = 2;
             btnAraclar.Name = "btnAraclar";
             btnAraclar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnAraclar.ItemClick += btnAraclar_ItemClick;
             // 
             // btnPoliceler
             // 
@@ -77,6 +78,7 @@ namespace SigortaPro.UI.Formlar
             btnPoliceler.Id = 3;
             btnPoliceler.Name = "btnPoliceler";
             btnPoliceler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnPoliceler.ItemClick += btnPoliceler_ItemClick;
             // 
             // btnOdemeler
             // 

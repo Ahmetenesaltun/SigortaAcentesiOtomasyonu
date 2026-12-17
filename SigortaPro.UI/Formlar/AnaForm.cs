@@ -73,6 +73,16 @@ public partial class AnaForm : RibbonForm
         FormuAc(() => new MusteriListeForm(_servisler.Musteri, _personel.YoneticiMi));
     }
 
+    private void btnAraclar_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        FormuAc(() => new AracListeForm(_servisler.Arac, _servisler.Musteri, _personel.YoneticiMi));
+    }
+
+    private void btnPoliceler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        FormuAc(() => new PoliceListeForm(_servisler.Police, _servisler.Musteri, _servisler.Arac, _personel.YoneticiMi));
+    }
+
     private void btnOturumuKapat_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
     {
         if (Mesaj.Onay("Oturumu kapatmak istediğinize emin misiniz?"))

@@ -20,6 +20,14 @@ public class Repository<T> : IRepository<T> where T : class
 
     public virtual List<T> TumunuGetir() => Tablo.ToList();
 
+    public virtual List<T> IliskiliGetir(params Expression<Func<T, object?>>[] iliskiler)
+    {
+        IQueryable<T> sorgu = Tablo;
+        foreach (var iliski in iliskiler)
+            sorgu = sorgu.Include(iliski);
+        return sorgu.ToList();
+    }
+
     public virtual T? IdIleGetir(int id) => Tablo.Find(id);
 
     public virtual List<T> Bul(Expression<Func<T, bool>> kosul) => Tablo.Where(kosul).ToList();

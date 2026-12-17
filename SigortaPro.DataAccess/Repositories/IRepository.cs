@@ -9,6 +9,12 @@ namespace SigortaPro.DataAccess.Repositories;
 public interface IRepository<T> where T : class
 {
     List<T> TumunuGetir();
+
+    /// <summary>
+    /// Tüm kayıtları, verilen ilişkili tablolarla birlikte getirir (EF Core Include = SQL JOIN).
+    /// Örnek: IliskiliGetir(a => a.Musteri) -> her aracın sahibi de dolu gelir.
+    /// </summary>
+    List<T> IliskiliGetir(params Expression<Func<T, object?>>[] iliskiler);
     T? IdIleGetir(int id);
     List<T> Bul(Expression<Func<T, bool>> kosul);
     void Ekle(T entity);

@@ -20,6 +20,9 @@ public class AracServisi : ServisTemeli<Arac>
 
     protected override string KayitAdi => "Araç";
 
+    /// <summary>Araçları sahibi olan müşteriyle birlikte getirir (listede müşteri adı görünsün).</summary>
+    public override List<Arac> Listele() => Repo.IliskiliGetir(a => a.Musteri);
+
     public List<Arac> MusterininAraclari(int musteriId) => Repo.Bul(a => a.MusteriId == musteriId);
 
     protected override void Dogrula(Arac arac, List<string> hatalar)

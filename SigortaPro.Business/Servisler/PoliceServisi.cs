@@ -24,6 +24,13 @@ public class PoliceServisi : ServisTemeli<Police>
 
     protected override string KayitAdi => "Poliçe";
 
+    /// <summary>
+    /// Poliçeleri müşterisiyle, Kasko/Trafik ise aracıyla birlikte getirir.
+    /// "(AracPolicesi)p" dönüşümü: araç bilgisi sadece araç poliçelerinde var.
+    /// </summary>
+    public override List<Police> Listele() =>
+        Repo.IliskiliGetir(p => p.Musteri, p => ((AracPolicesi)p).Arac);
+
     public List<Police> MusterininPoliceleri(int musteriId) => Repo.Bul(p => p.MusteriId == musteriId);
 
     /// <summary>Kaydetmeden primi hesaplar (ekranda önizleme için).</summary>
@@ -103,7 +110,9 @@ public class PoliceServisi : ServisTemeli<Police>
     /// <summary>Kasko/Trafik priminde araç bilgisi gerektiği için aracı yükler.</summary>
     private void AraciYukle(Police police)
     {
-        if (police is AracPolicesi aracPolicesi && aracPolicesi.Arac is null)
+        // Araç hiç yüklenmemişse veya düzenlemede başka bir araç seçildiyse doğru aracı yükle.
+        if (police is AracPolicesi aracPolicesi &&
+            (aracPolicesi.Arac is null || aracPolicesi.Arac.Id != aracPolicesi.AracId))
             aracPolicesi.Arac = _aracRepo.IdIleGetir(aracPolicesi.AracId);
     }
 
