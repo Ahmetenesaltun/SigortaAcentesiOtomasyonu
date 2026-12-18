@@ -86,6 +86,7 @@ namespace SigortaPro.UI.Formlar
             btnOdemeler.Id = 4;
             btnOdemeler.Name = "btnOdemeler";
             btnOdemeler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnOdemeler.ItemClick += btnOdemeler_ItemClick;
             // 
             // btnHasarlar
             // 
@@ -93,6 +94,7 @@ namespace SigortaPro.UI.Formlar
             btnHasarlar.Id = 5;
             btnHasarlar.Name = "btnHasarlar";
             btnHasarlar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnHasarlar.ItemClick += btnHasarlar_ItemClick;
             // 
             // btnOturumuKapat
             // 

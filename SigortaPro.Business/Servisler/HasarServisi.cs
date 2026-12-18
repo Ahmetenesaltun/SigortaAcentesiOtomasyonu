@@ -16,6 +16,9 @@ public class HasarServisi : ServisTemeli<HasarDosyasi>
 
     protected override string KayitAdi => "Hasar dosyası";
 
+    /// <summary>Hasar dosyalarını poliçesi ve poliçenin müşterisiyle birlikte getirir.</summary>
+    public override List<HasarDosyasi> Listele() => Repo.IliskiliGetir(h => h.Police!.Musteri);
+
     public List<HasarDosyasi> PoliceninHasarlari(int policeId) => Repo.Bul(h => h.PoliceId == policeId);
 
     protected override void Dogrula(HasarDosyasi hasar, List<string> hatalar)

@@ -27,4 +27,13 @@ internal static class EnumMetinleri
         liste.Items.Add(new ImageComboBoxItem("Süresi Doldu", PoliceDurumu.SuresiDoldu));
         liste.Items.Add(new ImageComboBoxItem("İptal Edildi", PoliceDurumu.IptalEdildi));
     }
+
+    public static void HasarDurumlariniDoldur(RepositoryItemImageComboBox liste)
+    {
+        liste.Items.Clear();
+        liste.Items.Add(new ImageComboBoxItem("Açık", HasarDurumu.Acik));
+        liste.Items.Add(new ImageComboBoxItem("İnceleniyor", HasarDurumu.Inceleniyor));
+        liste.Items.Add(new ImageComboBoxItem("Onaylandı", HasarDurumu.Onaylandi));
+        liste.Items.Add(new ImageComboBoxItem("Reddedildi", HasarDurumu.Reddedildi));
+    }
 }

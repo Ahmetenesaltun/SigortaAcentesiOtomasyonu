@@ -1,0 +1,206 @@
+namespace SigortaPro.UI.Formlar
+{
+    partial class HasarListeForm
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        private void InitializeComponent()
+        {
+            pnlButonlar = new DevExpress.XtraEditors.PanelControl();
+            btnYeni = new DevExpress.XtraEditors.SimpleButton();
+            btnDuzenle = new DevExpress.XtraEditors.SimpleButton();
+            btnSil = new DevExpress.XtraEditors.SimpleButton();
+            btnYenile = new DevExpress.XtraEditors.SimpleButton();
+            gridHasarlar = new DevExpress.XtraGrid.GridControl();
+            gridViewHasarlar = new DevExpress.XtraGrid.Views.Grid.GridView();
+            colPoliceNo = new DevExpress.XtraGrid.Columns.GridColumn();
+            colMusteri = new DevExpress.XtraGrid.Columns.GridColumn();
+            colTarih = new DevExpress.XtraGrid.Columns.GridColumn();
+            colAciklama = new DevExpress.XtraGrid.Columns.GridColumn();
+            colTutar = new DevExpress.XtraGrid.Columns.GridColumn();
+            colDurum = new DevExpress.XtraGrid.Columns.GridColumn();
+            repoDurum = new DevExpress.XtraEditors.Repository.RepositoryItemImageComboBox();
+            ((System.ComponentModel.ISupportInitialize)pnlButonlar).BeginInit();
+            pnlButonlar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)gridHasarlar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridViewHasarlar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repoDurum).BeginInit();
+            SuspendLayout();
+            // 
+            // pnlButonlar
+            // 
+            pnlButonlar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlButonlar.Controls.Add(btnYenile);
+            pnlButonlar.Controls.Add(btnSil);
+            pnlButonlar.Controls.Add(btnDuzenle);
+            pnlButonlar.Controls.Add(btnYeni);
+            pnlButonlar.Dock = DockStyle.Top;
+            pnlButonlar.Location = new Point(0, 0);
+            pnlButonlar.Name = "pnlButonlar";
+            pnlButonlar.Size = new Size(900, 46);
+            pnlButonlar.TabIndex = 0;
+            // 
+            // btnYeni
+            // 
+            btnYeni.Location = new Point(10, 8);
+            btnYeni.Name = "btnYeni";
+            btnYeni.Size = new Size(140, 30);
+            btnYeni.TabIndex = 0;
+            btnYeni.Text = "Yeni Hasar Dosyası";
+            btnYeni.Click += btnYeni_Click;
+            // 
+            // btnDuzenle
+            // 
+            btnDuzenle.Location = new Point(158, 8);
+            btnDuzenle.Name = "btnDuzenle";
+            btnDuzenle.Size = new Size(110, 30);
+            btnDuzenle.TabIndex = 1;
+            btnDuzenle.Text = "Düzenle";
+            btnDuzenle.Click += btnDuzenle_Click;
+            // 
+            // btnSil
+            // 
+            btnSil.Location = new Point(276, 8);
+            btnSil.Name = "btnSil";
+            btnSil.Size = new Size(110, 30);
+            btnSil.TabIndex = 2;
+            btnSil.Text = "Sil";
+            btnSil.Click += btnSil_Click;
+            // 
+            // btnYenile
+            // 
+            btnYenile.Location = new Point(394, 8);
+            btnYenile.Name = "btnYenile";
+            btnYenile.Size = new Size(110, 30);
+            btnYenile.TabIndex = 3;
+            btnYenile.Text = "Yenile";
+            btnYenile.Click += btnYenile_Click;
+            // 
+            // gridHasarlar
+            // 
+            gridHasarlar.Dock = DockStyle.Fill;
+            gridHasarlar.Location = new Point(0, 46);
+            gridHasarlar.MainView = gridViewHasarlar;
+            gridHasarlar.Name = "gridHasarlar";
+            gridHasarlar.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repoDurum });
+            gridHasarlar.Size = new Size(900, 454);
+            gridHasarlar.TabIndex = 1;
+            gridHasarlar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridViewHasarlar });
+            // 
+            // gridViewHasarlar
+            // 
+            gridViewHasarlar.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+                colPoliceNo, colMusteri, colTarih, colAciklama, colTutar, colDurum });
+            gridViewHasarlar.GridControl = gridHasarlar;
+            gridViewHasarlar.Name = "gridViewHasarlar";
+            gridViewHasarlar.OptionsBehavior.Editable = false;
+            gridViewHasarlar.OptionsDetail.EnableMasterViewMode = false;
+            gridViewHasarlar.OptionsFind.AlwaysVisible = true;
+            gridViewHasarlar.OptionsFind.FindNullPrompt = "Poliçe no, müşteri veya açıklama ile ara...";
+            gridViewHasarlar.OptionsView.ShowGroupPanel = false;
+            gridViewHasarlar.DoubleClick += gridViewHasarlar_DoubleClick;
+            // 
+            // colPoliceNo
+            // 
+            colPoliceNo.Caption = "Poliçe No";
+            colPoliceNo.FieldName = "Police.PoliceNo";
+            colPoliceNo.Name = "colPoliceNo";
+            colPoliceNo.Visible = true;
+            colPoliceNo.VisibleIndex = 0;
+            // 
+            // colMusteri
+            // 
+            colMusteri.Caption = "Müşteri";
+            colMusteri.FieldName = "Police.Musteri.AdSoyad";
+            colMusteri.Name = "colMusteri";
+            colMusteri.Visible = true;
+            colMusteri.VisibleIndex = 1;
+            // 
+            // colTarih
+            // 
+            colTarih.Caption = "Hasar Tarihi";
+            colTarih.DisplayFormat.FormatString = "dd.MM.yyyy";
+            colTarih.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            colTarih.FieldName = "Tarih";
+            colTarih.Name = "colTarih";
+            colTarih.Visible = true;
+            colTarih.VisibleIndex = 2;
+            // 
+            // colAciklama
+            // 
+            colAciklama.Caption = "Açıklama";
+            colAciklama.FieldName = "Aciklama";
+            colAciklama.Name = "colAciklama";
+            colAciklama.Visible = true;
+            colAciklama.VisibleIndex = 3;
+            colAciklama.Width = 380;
+            // 
+            // colTutar
+            // 
+            colTutar.Caption = "Tahmini Tutar (TL)";
+            colTutar.DisplayFormat.FormatString = "n2";
+            colTutar.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            colTutar.FieldName = "TahminiTutar";
+            colTutar.Name = "colTutar";
+            colTutar.Visible = true;
+            colTutar.VisibleIndex = 4;
+            // 
+            // colDurum
+            // 
+            colDurum.Caption = "Durum";
+            colDurum.ColumnEdit = repoDurum;
+            colDurum.FieldName = "Durum";
+            colDurum.Name = "colDurum";
+            colDurum.Visible = true;
+            colDurum.VisibleIndex = 5;
+            // 
+            // repoDurum
+            // 
+            repoDurum.Name = "repoDurum";
+            // 
+            // HasarListeForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(900, 500);
+            Controls.Add(gridHasarlar);
+            Controls.Add(pnlButonlar);
+            Name = "HasarListeForm";
+            Text = "Hasar Dosyaları";
+            ((System.ComponentModel.ISupportInitialize)pnlButonlar).EndInit();
+            pnlButonlar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)gridHasarlar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridViewHasarlar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repoDurum).EndInit();
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private DevExpress.XtraEditors.PanelControl pnlButonlar;
+        private DevExpress.XtraEditors.SimpleButton btnYeni;
+        private DevExpress.XtraEditors.SimpleButton btnDuzenle;
+        private DevExpress.XtraEditors.SimpleButton btnSil;
+        private DevExpress.XtraEditors.SimpleButton btnYenile;
+        private DevExpress.XtraGrid.GridControl gridHasarlar;
+        private DevExpress.XtraGrid.Views.Grid.GridView gridViewHasarlar;
+        private DevExpress.XtraGrid.Columns.GridColumn colPoliceNo;
+        private DevExpress.XtraGrid.Columns.GridColumn colMusteri;
+        private DevExpress.XtraGrid.Columns.GridColumn colTarih;
+        private DevExpress.XtraGrid.Columns.GridColumn colAciklama;
+        private DevExpress.XtraGrid.Columns.GridColumn colTutar;
+        private DevExpress.XtraGrid.Columns.GridColumn colDurum;
+        private DevExpress.XtraEditors.Repository.RepositoryItemImageComboBox repoDurum;
+    }
+}
