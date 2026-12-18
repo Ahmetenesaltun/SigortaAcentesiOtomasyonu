@@ -42,7 +42,20 @@ public sealed class ServisFabrikasi : IDisposable
     }
 
     /// <summary>Veritabanına ulaşılabiliyor mu? (Açılışta kontrol için)</summary>
-    public bool BaglantiVarMi() => _context.Database.CanConnect();
+    /// <summary>
+    /// Veritabanına bağlanılabiliyor mu? LocalDB bir süre kullanılmayınca kendini kapatır;
+    /// ilk bağlantıda yeniden açılması zaman alabildiği için 3 kez denenir.
+    /// </summary>
+    public bool BaglantiVarMi()
+    {
+        for (int deneme = 1; deneme <= 3; deneme++)
+        {
+            if (_context.Database.CanConnect())
+                return true;
+            Thread.Sleep(2000);
+        }
+        return false;
+    }
 
     public void Dispose() => _context.Dispose();
 }
