@@ -1,6 +1,9 @@
 using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Views.Grid;
 using SigortaPro.Business.Servisler;
+using SigortaPro.Business.YapayZeka;
 using SigortaPro.Entities;
+using SigortaPro.Entities.Enums;
 using SigortaPro.UI.Yardimcilar;
 
 namespace SigortaPro.UI.Formlar;
@@ -22,8 +25,12 @@ public partial class HasarListeForm : XtraForm
 
         btnSil.Enabled = silmeYetkisiVar;
         EnumMetinleri.HasarDurumlariniDoldur(repoDurum);
+        EnumMetinleri.RiskSeviyeleriniDoldur(repoRisk);
 
         Listele();
+
+        // Yerel yapay zeka modelini arka planda belleğe yükle; ekran bunu beklemeden açılır.
+        _ = _hasarServisi.YapayZekayiHazirlaAsync();
     }
 
     private void Listele(int? secilecekId = null)
@@ -92,6 +99,66 @@ public partial class HasarListeForm : XtraForm
         {
             Mesaj.Hata(ex);
         }
+    }
+
+    /// <summary>
+    /// Seçili hasar dosyasını Gemini'ye gönderir. "async" olduğu için yanıt beklenirken
+    /// pencere donmaz; aynı dosya iki kez gönderilmesin diye buton geçici olarak kapatılır.
+    /// </summary>
+    private async void btnAnaliz_Click(object sender, EventArgs e)
+    {
+        HasarDosyasi? hasar = SeciliHasar;
+        if (hasar is null)
+        {
+            Mesaj.Bilgi("Lütfen analiz için bir hasar dosyası seçin.");
+            return;
+        }
+
+        if (hasar.YapayZekaOzeti is not null &&
+            !Mesaj.Onay("Bu dosya daha önce analiz edilmiş. Yeniden analiz edilsin mi?"))
+            return;
+
+        btnAnaliz.Enabled = false;
+        btnAnaliz.Text = "Analiz ediliyor...";
+        UseWaitCursor = true;
+        try
+        {
+            HasarAnalizi analiz = await _hasarServisi.AnalizEtAsync(hasar.Id);
+            Listele(hasar.Id);
+            Mesaj.Bilgi($"Risk seviyesi: {RiskMetni(analiz.Risk)}{Environment.NewLine}{Environment.NewLine}" +
+                        $"{analiz.Ozet}{Environment.NewLine}{Environment.NewLine}Analizi yapan: {analiz.Kaynak}");
+        }
+        catch (Exception ex)
+        {
+            Mesaj.Hata(ex);
+        }
+        finally
+        {
+            UseWaitCursor = false;
+            btnAnaliz.Text = "Yapay Zeka ile Analiz Et";
+            btnAnaliz.Enabled = true;
+        }
+    }
+
+    private static string RiskMetni(RiskSeviyesi risk) => risk switch
+    {
+        RiskSeviyesi.Dusuk => "Düşük",
+        RiskSeviyesi.Orta => "Orta",
+        _ => "Yüksek"
+    };
+
+    /// <summary>Risk hücresini seviyesine göre renklendirir (yeşil / turuncu / kırmızı).</summary>
+    private void gridViewHasarlar_RowCellStyle(object sender, RowCellStyleEventArgs e)
+    {
+        if (e.Column != colRisk || e.CellValue is not RiskSeviyesi risk) return;
+
+        e.Appearance.ForeColor = risk switch
+        {
+            RiskSeviyesi.Dusuk => Color.SeaGreen,
+            RiskSeviyesi.Orta => Color.DarkOrange,
+            _ => Color.Firebrick
+        };
+        e.Appearance.FontStyleDelta = FontStyle.Bold;
     }
 
     private void btnYenile_Click(object sender, EventArgs e) => Listele(SeciliHasar?.Id);

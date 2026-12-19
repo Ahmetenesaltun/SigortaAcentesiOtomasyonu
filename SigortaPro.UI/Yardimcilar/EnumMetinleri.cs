@@ -36,4 +36,12 @@ internal static class EnumMetinleri
         liste.Items.Add(new ImageComboBoxItem("Onaylandı", HasarDurumu.Onaylandi));
         liste.Items.Add(new ImageComboBoxItem("Reddedildi", HasarDurumu.Reddedildi));
     }
+
+    public static void RiskSeviyeleriniDoldur(RepositoryItemImageComboBox liste)
+    {
+        liste.Items.Clear();
+        liste.Items.Add(new ImageComboBoxItem("Düşük", RiskSeviyesi.Dusuk));
+        liste.Items.Add(new ImageComboBoxItem("Orta", RiskSeviyesi.Orta));
+        liste.Items.Add(new ImageComboBoxItem("Yüksek", RiskSeviyesi.Yuksek));
+    }
 }

@@ -1,3 +1,4 @@
+using SigortaPro.Business.YapayZeka;
 using SigortaPro.DataAccess;
 using SigortaPro.DataAccess.Repositories;
 using SigortaPro.Entities;
@@ -38,7 +39,7 @@ public sealed class ServisFabrikasi : IDisposable
         Arac = new AracServisi(aracRepo, musteriRepo, new Repository<AracPolicesi>(_context), Oturum);
         Police = new PoliceServisi(policeRepo, musteriRepo, aracRepo, odemeRepo, Oturum);
         Odeme = new OdemeServisi(odemeRepo, policeRepo, Oturum);
-        Hasar = new HasarServisi(new Repository<HasarDosyasi>(_context), policeRepo, Oturum);
+        Hasar = new HasarServisi(new Repository<HasarDosyasi>(_context), policeRepo, new YedekliYapayZekaServisi(new GeminiServisi(), new OllamaServisi()), Oturum);
     }
 
     /// <summary>Veritabanına ulaşılabiliyor mu? (Açılışta kontrol için)</summary>

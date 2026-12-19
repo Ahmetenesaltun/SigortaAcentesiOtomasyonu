@@ -22,6 +22,7 @@ namespace SigortaPro.UI.Formlar
             btnDuzenle = new DevExpress.XtraEditors.SimpleButton();
             btnSil = new DevExpress.XtraEditors.SimpleButton();
             btnYenile = new DevExpress.XtraEditors.SimpleButton();
+            btnAnaliz = new DevExpress.XtraEditors.SimpleButton();
             gridHasarlar = new DevExpress.XtraGrid.GridControl();
             gridViewHasarlar = new DevExpress.XtraGrid.Views.Grid.GridView();
             colPoliceNo = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -31,16 +32,23 @@ namespace SigortaPro.UI.Formlar
             colTutar = new DevExpress.XtraGrid.Columns.GridColumn();
             colDurum = new DevExpress.XtraGrid.Columns.GridColumn();
             repoDurum = new DevExpress.XtraEditors.Repository.RepositoryItemImageComboBox();
+            colRisk = new DevExpress.XtraGrid.Columns.GridColumn();
+            colOzet = new DevExpress.XtraGrid.Columns.GridColumn();
+            repoRisk = new DevExpress.XtraEditors.Repository.RepositoryItemImageComboBox();
+            repoOzet = new DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit();
             ((System.ComponentModel.ISupportInitialize)pnlButonlar).BeginInit();
             pnlButonlar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)gridHasarlar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridViewHasarlar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repoDurum).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repoRisk).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repoOzet).BeginInit();
             SuspendLayout();
             // 
             // pnlButonlar
             // 
             pnlButonlar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlButonlar.Controls.Add(btnAnaliz);
             pnlButonlar.Controls.Add(btnYenile);
             pnlButonlar.Controls.Add(btnSil);
             pnlButonlar.Controls.Add(btnDuzenle);
@@ -87,13 +95,24 @@ namespace SigortaPro.UI.Formlar
             btnYenile.Text = "Yenile";
             btnYenile.Click += btnYenile_Click;
             // 
+            // btnAnaliz
+            // 
+            btnAnaliz.Appearance.Font = new Font("Tahoma", 8.25F, FontStyle.Bold);
+            btnAnaliz.Appearance.Options.UseFont = true;
+            btnAnaliz.Location = new Point(530, 8);
+            btnAnaliz.Name = "btnAnaliz";
+            btnAnaliz.Size = new Size(200, 30);
+            btnAnaliz.TabIndex = 4;
+            btnAnaliz.Text = "Yapay Zeka ile Analiz Et";
+            btnAnaliz.Click += btnAnaliz_Click;
+            // 
             // gridHasarlar
             // 
             gridHasarlar.Dock = DockStyle.Fill;
             gridHasarlar.Location = new Point(0, 46);
             gridHasarlar.MainView = gridViewHasarlar;
             gridHasarlar.Name = "gridHasarlar";
-            gridHasarlar.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repoDurum });
+            gridHasarlar.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repoDurum, repoRisk, repoOzet });
             gridHasarlar.Size = new Size(900, 454);
             gridHasarlar.TabIndex = 1;
             gridHasarlar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridViewHasarlar });
@@ -101,7 +120,7 @@ namespace SigortaPro.UI.Formlar
             // gridViewHasarlar
             // 
             gridViewHasarlar.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
-                colPoliceNo, colMusteri, colTarih, colAciklama, colTutar, colDurum });
+                colPoliceNo, colMusteri, colTarih, colAciklama, colTutar, colDurum, colRisk, colOzet });
             gridViewHasarlar.GridControl = gridHasarlar;
             gridViewHasarlar.Name = "gridViewHasarlar";
             gridViewHasarlar.OptionsBehavior.Editable = false;
@@ -109,7 +128,9 @@ namespace SigortaPro.UI.Formlar
             gridViewHasarlar.OptionsFind.AlwaysVisible = true;
             gridViewHasarlar.OptionsFind.FindNullPrompt = "Poliçe no, müşteri veya açıklama ile ara...";
             gridViewHasarlar.OptionsView.ShowGroupPanel = false;
+            gridViewHasarlar.OptionsView.RowAutoHeight = true;
             gridViewHasarlar.DoubleClick += gridViewHasarlar_DoubleClick;
+            gridViewHasarlar.RowCellStyle += gridViewHasarlar_RowCellStyle;
             // 
             // colPoliceNo
             // 
@@ -144,7 +165,7 @@ namespace SigortaPro.UI.Formlar
             colAciklama.Name = "colAciklama";
             colAciklama.Visible = true;
             colAciklama.VisibleIndex = 3;
-            colAciklama.Width = 380;
+            colAciklama.Width = 300;
             // 
             // colTutar
             // 
@@ -165,15 +186,43 @@ namespace SigortaPro.UI.Formlar
             colDurum.Visible = true;
             colDurum.VisibleIndex = 5;
             // 
+            // colRisk
+            // 
+            colRisk.Caption = "Risk (YZ)";
+            colRisk.ColumnEdit = repoRisk;
+            colRisk.FieldName = "RiskSeviyesi";
+            colRisk.Name = "colRisk";
+            colRisk.Visible = true;
+            colRisk.VisibleIndex = 6;
+            colRisk.Width = 80;
+            // 
+            // colOzet
+            // 
+            colOzet.Caption = "Yapay Zeka Özeti";
+            colOzet.ColumnEdit = repoOzet;
+            colOzet.FieldName = "YapayZekaOzeti";
+            colOzet.Name = "colOzet";
+            colOzet.Visible = true;
+            colOzet.VisibleIndex = 7;
+            colOzet.Width = 420;
+            // 
             // repoDurum
             // 
             repoDurum.Name = "repoDurum";
+            // 
+            // repoRisk
+            // 
+            repoRisk.Name = "repoRisk";
+            // 
+            // repoOzet (uzun özet satır içinde alt alta görünsün diye)
+            // 
+            repoOzet.Name = "repoOzet";
             // 
             // HasarListeForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(900, 500);
+            ClientSize = new Size(1100, 500);
             Controls.Add(gridHasarlar);
             Controls.Add(pnlButonlar);
             Name = "HasarListeForm";
@@ -183,6 +232,8 @@ namespace SigortaPro.UI.Formlar
             ((System.ComponentModel.ISupportInitialize)gridHasarlar).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridViewHasarlar).EndInit();
             ((System.ComponentModel.ISupportInitialize)repoDurum).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repoRisk).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repoOzet).EndInit();
             ResumeLayout(false);
         }
 
@@ -202,5 +253,10 @@ namespace SigortaPro.UI.Formlar
         private DevExpress.XtraGrid.Columns.GridColumn colTutar;
         private DevExpress.XtraGrid.Columns.GridColumn colDurum;
         private DevExpress.XtraEditors.Repository.RepositoryItemImageComboBox repoDurum;
+        private DevExpress.XtraEditors.SimpleButton btnAnaliz;
+        private DevExpress.XtraGrid.Columns.GridColumn colRisk;
+        private DevExpress.XtraGrid.Columns.GridColumn colOzet;
+        private DevExpress.XtraEditors.Repository.RepositoryItemImageComboBox repoRisk;
+        private DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit repoOzet;
     }
 }

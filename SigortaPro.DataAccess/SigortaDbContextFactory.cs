@@ -20,26 +20,7 @@ public class SigortaDbContextFactory : IDesignTimeDbContextFactory<SigortaDbCont
         return new SigortaDbContext(options);
     }
 
-    private static string BaglantiDizesiniOku()
-    {
-        // Önce programın çalıştığı klasöre, sonra UI projesinin klasörüne bakılır.
-        string[] adayKlasorler =
-        {
-            AppContext.BaseDirectory,
-            Directory.GetCurrentDirectory(),
-            Path.Combine(Directory.GetCurrentDirectory(), "..", "SigortaPro.UI")
-        };
-
-        string? klasor = adayKlasorler.FirstOrDefault(k => File.Exists(Path.Combine(k, "appsettings.json")))
-            ?? throw new FileNotFoundException(
-                "appsettings.json bulunamadı. appsettings.example.json dosyasını kopyalayıp adını appsettings.json yapın.");
-
-        IConfiguration ayarlar = new ConfigurationBuilder()
-            .SetBasePath(klasor)
-            .AddJsonFile("appsettings.json", optional: false)
-            .Build();
-
-        return ayarlar.GetConnectionString("SigortaDb")
+    private static string BaglantiDizesiniOku() =>
+        Ayarlar.Oku().GetConnectionString("SigortaDb")
             ?? throw new InvalidOperationException("appsettings.json içinde 'SigortaDb' bağlantı dizesi yok.");
-    }
 }
