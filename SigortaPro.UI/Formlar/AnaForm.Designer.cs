@@ -25,6 +25,7 @@ namespace SigortaPro.UI.Formlar
             btnOdemeler = new DevExpress.XtraBars.BarButtonItem();
             btnHasarlar = new DevExpress.XtraBars.BarButtonItem();
             btnOturumuKapat = new DevExpress.XtraBars.BarButtonItem();
+            btnPoliceRaporu = new DevExpress.XtraBars.BarButtonItem();
             lblKullanici = new DevExpress.XtraBars.BarStaticItem();
             lblTarih = new DevExpress.XtraBars.BarStaticItem();
             pageIslemler = new DevExpress.XtraBars.Ribbon.RibbonPage();
@@ -32,6 +33,7 @@ namespace SigortaPro.UI.Formlar
             grpPolice = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             grpOdemeHasar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             grpOturum = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            grpRaporlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
             documentManager = new DevExpress.XtraBars.Docking2010.DocumentManager(components);
             tabbedView = new DevExpress.XtraBars.Docking2010.Views.Tabbed.TabbedView(components);
@@ -45,9 +47,9 @@ namespace SigortaPro.UI.Formlar
             ribbon.ExpandCollapseItem.Id = 0;
             ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
                 ribbon.ExpandCollapseItem, btnMusteriler, btnAraclar, btnPoliceler,
-                btnOdemeler, btnHasarlar, btnOturumuKapat, lblKullanici, lblTarih });
+                btnOdemeler, btnHasarlar, btnOturumuKapat, lblKullanici, lblTarih, btnPoliceRaporu });
             ribbon.Location = new Point(0, 0);
-            ribbon.MaxItemId = 9;
+            ribbon.MaxItemId = 10;
             ribbon.Name = "ribbon";
             ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { pageIslemler });
             ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -63,6 +65,14 @@ namespace SigortaPro.UI.Formlar
             btnMusteriler.Name = "btnMusteriler";
             btnMusteriler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnMusteriler.ItemClick += btnMusteriler_ItemClick;
+            // 
+            // btnPoliceRaporu
+            // 
+            btnPoliceRaporu.Caption = "Poliçe Raporu";
+            btnPoliceRaporu.Id = 9;
+            btnPoliceRaporu.Name = "btnPoliceRaporu";
+            btnPoliceRaporu.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnPoliceRaporu.ItemClick += btnPoliceRaporu_ItemClick;
             // 
             // btnAraclar
             // 
@@ -120,7 +130,7 @@ namespace SigortaPro.UI.Formlar
             // pageIslemler
             // 
             pageIslemler.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] {
-                grpMusteri, grpPolice, grpOdemeHasar, grpOturum });
+                grpMusteri, grpPolice, grpOdemeHasar, grpRaporlar, grpOturum });
             pageIslemler.Name = "pageIslemler";
             pageIslemler.Text = "İşlemler";
             // 
@@ -143,6 +153,12 @@ namespace SigortaPro.UI.Formlar
             grpOdemeHasar.ItemLinks.Add(btnHasarlar);
             grpOdemeHasar.Name = "grpOdemeHasar";
             grpOdemeHasar.Text = "Ödeme ve Hasar";
+            // 
+            // grpRaporlar
+            // 
+            grpRaporlar.ItemLinks.Add(btnPoliceRaporu);
+            grpRaporlar.Name = "grpRaporlar";
+            grpRaporlar.Text = "Raporlar";
             // 
             // grpOturum
             // 
@@ -196,6 +212,8 @@ namespace SigortaPro.UI.Formlar
         private DevExpress.XtraBars.BarButtonItem btnOdemeler;
         private DevExpress.XtraBars.BarButtonItem btnHasarlar;
         private DevExpress.XtraBars.BarButtonItem btnOturumuKapat;
+        private DevExpress.XtraBars.BarButtonItem btnPoliceRaporu;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup grpRaporlar;
         private DevExpress.XtraBars.BarStaticItem lblKullanici;
         private DevExpress.XtraBars.BarStaticItem lblTarih;
         private DevExpress.XtraBars.Ribbon.RibbonPage pageIslemler;

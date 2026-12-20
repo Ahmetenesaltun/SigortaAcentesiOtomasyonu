@@ -63,7 +63,7 @@ public partial class PoliceListeForm : XtraForm
     }
 
     /// <summary>Poliçenin türüne göre kısa bilgi: "is" ile nesnenin gerçek türüne bakılır.</summary>
-    private static string DetayMetni(Police police) => police switch
+    internal static string DetayMetni(Police police) => police switch
     {
         AracPolicesi a => $"{a.Arac?.Plaka} - {a.Arac?.Marka} {a.Arac?.Model}, hasarsızlık {a.HasarsizlikKademesi}. kademe",
         KonutPolicesi k => $"{k.Metrekare} m², {k.BinaYasi} yaşında bina, {k.DepremBolgesi}. deprem bölgesi",

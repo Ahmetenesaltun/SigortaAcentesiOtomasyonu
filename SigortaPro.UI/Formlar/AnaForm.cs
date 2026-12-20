@@ -1,7 +1,10 @@
 using DevExpress.Images;
 using DevExpress.XtraBars.Ribbon;
+using DevExpress.XtraReports.UI;
 using SigortaPro.Business.Servisler;
 using SigortaPro.Entities;
+using SigortaPro.Entities.Enums;
+using SigortaPro.UI.Raporlar;
 using SigortaPro.UI.Yardimcilar;
 
 namespace SigortaPro.UI.Formlar;
@@ -40,6 +43,7 @@ public partial class AnaForm : RibbonForm
         btnPoliceler.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_contract.svg");
         btnOdemeler.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/outlook%20inspired/payment.svg");
         btnHasarlar.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_attention.svg");
+        btnPoliceRaporu.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_report.svg");
         btnOturumuKapat.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/xaf/action_exit.svg");
     }
 
@@ -92,6 +96,44 @@ public partial class AnaForm : RibbonForm
     {
         FormuAc(() => new HasarListeForm(_servisler.Hasar, _servisler.Police, _personel.YoneticiMi));
     }
+
+    /// <summary>
+    /// Poliçeleri rapor satırlarına çevirir (LINQ ile türe ve numaraya göre sıralar)
+    /// ve XtraReports önizleme penceresini açar. Önizlemeden PDF olarak kaydedilebilir.
+    /// </summary>
+    private void btnPoliceRaporu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        try
+        {
+            List<PoliceRaporSatiri> satirlar = _servisler.Police.Listele()
+                .OrderBy(p => p.PoliceTuru).ThenBy(p => p.PoliceNo)
+                .Select(p => new PoliceRaporSatiri(
+                    p.PoliceNo, p.PoliceTuru, p.Musteri?.AdSoyad ?? "", PoliceListeForm.DetayMetni(p),
+                    p.BaslangicTarihi, p.BitisTarihi, DurumMetni(p.Durum), p.Prim))
+                .ToList();
+
+            if (satirlar.Count == 0)
+            {
+                Mesaj.Bilgi("Raporlanacak poliçe yok.");
+                return;
+            }
+
+            using var rapor = new PoliceRaporu(satirlar, _personel.AdSoyad);
+            using var onizleme = new ReportPrintTool(rapor);
+            onizleme.ShowRibbonPreviewDialog();
+        }
+        catch (Exception ex)
+        {
+            Mesaj.Hata(ex);
+        }
+    }
+
+    private static string DurumMetni(PoliceDurumu durum) => durum switch
+    {
+        PoliceDurumu.Aktif => "Aktif",
+        PoliceDurumu.SuresiDoldu => "Süresi Doldu",
+        _ => "İptal Edildi"
+    };
 
     private void btnOturumuKapat_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
     {
