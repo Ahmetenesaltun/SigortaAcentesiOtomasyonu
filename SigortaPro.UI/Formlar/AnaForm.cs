@@ -32,6 +32,9 @@ public partial class AnaForm : RibbonForm
         string rolAdi = personel.YoneticiMi ? "Yönetici" : "Personel";
         lblKullanici.Caption = $"Kullanıcı: {personel.AdSoyad} ({rolAdi})";
         lblTarih.Caption = DateTime.Today.ToString("dd MMMM yyyy, dddd");
+
+        // Giriş yapınca ilk olarak gösterge paneli açılır.
+        Shown += (_, _) => FormuAc(() => new DashboardForm(_servisler.Ozet));
     }
 
     /// <summary>DevExpress'in hazır SVG ikonlarını Ribbon butonlarına yerleştirir.</summary>
@@ -44,6 +47,8 @@ public partial class AnaForm : RibbonForm
         btnOdemeler.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/outlook%20inspired/payment.svg");
         btnHasarlar.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_attention.svg");
         btnPoliceRaporu.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_report.svg");
+        btnDashboard.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/chart/chart.svg")
+            ?? ikonlar.GetSvgImage("svgimages/business%20objects/bo_kpi_definition.svg");
         btnOturumuKapat.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/xaf/action_exit.svg");
     }
 
@@ -90,6 +95,11 @@ public partial class AnaForm : RibbonForm
     private void btnOdemeler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
     {
         FormuAc(() => new OdemeForm(_servisler.Odeme, _servisler.Police, _personel.YoneticiMi));
+    }
+
+    private void btnDashboard_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        FormuAc(() => new DashboardForm(_servisler.Ozet));
     }
 
     private void btnHasarlar_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

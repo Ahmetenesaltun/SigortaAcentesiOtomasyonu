@@ -26,6 +26,7 @@ namespace SigortaPro.UI.Formlar
             btnHasarlar = new DevExpress.XtraBars.BarButtonItem();
             btnOturumuKapat = new DevExpress.XtraBars.BarButtonItem();
             btnPoliceRaporu = new DevExpress.XtraBars.BarButtonItem();
+            btnDashboard = new DevExpress.XtraBars.BarButtonItem();
             lblKullanici = new DevExpress.XtraBars.BarStaticItem();
             lblTarih = new DevExpress.XtraBars.BarStaticItem();
             pageIslemler = new DevExpress.XtraBars.Ribbon.RibbonPage();
@@ -47,9 +48,9 @@ namespace SigortaPro.UI.Formlar
             ribbon.ExpandCollapseItem.Id = 0;
             ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
                 ribbon.ExpandCollapseItem, btnMusteriler, btnAraclar, btnPoliceler,
-                btnOdemeler, btnHasarlar, btnOturumuKapat, lblKullanici, lblTarih, btnPoliceRaporu });
+                btnOdemeler, btnHasarlar, btnOturumuKapat, lblKullanici, lblTarih, btnPoliceRaporu, btnDashboard });
             ribbon.Location = new Point(0, 0);
-            ribbon.MaxItemId = 10;
+            ribbon.MaxItemId = 11;
             ribbon.Name = "ribbon";
             ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { pageIslemler });
             ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -73,6 +74,14 @@ namespace SigortaPro.UI.Formlar
             btnPoliceRaporu.Name = "btnPoliceRaporu";
             btnPoliceRaporu.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnPoliceRaporu.ItemClick += btnPoliceRaporu_ItemClick;
+            // 
+            // btnDashboard
+            // 
+            btnDashboard.Caption = "Gösterge Paneli";
+            btnDashboard.Id = 10;
+            btnDashboard.Name = "btnDashboard";
+            btnDashboard.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnDashboard.ItemClick += btnDashboard_ItemClick;
             // 
             // btnAraclar
             // 
@@ -156,6 +165,7 @@ namespace SigortaPro.UI.Formlar
             // 
             // grpRaporlar
             // 
+            grpRaporlar.ItemLinks.Add(btnDashboard);
             grpRaporlar.ItemLinks.Add(btnPoliceRaporu);
             grpRaporlar.Name = "grpRaporlar";
             grpRaporlar.Text = "Raporlar";
@@ -213,6 +223,7 @@ namespace SigortaPro.UI.Formlar
         private DevExpress.XtraBars.BarButtonItem btnHasarlar;
         private DevExpress.XtraBars.BarButtonItem btnOturumuKapat;
         private DevExpress.XtraBars.BarButtonItem btnPoliceRaporu;
+        private DevExpress.XtraBars.BarButtonItem btnDashboard;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grpRaporlar;
         private DevExpress.XtraBars.BarStaticItem lblKullanici;
         private DevExpress.XtraBars.BarStaticItem lblTarih;

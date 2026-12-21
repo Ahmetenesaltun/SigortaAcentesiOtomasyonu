@@ -23,6 +23,7 @@ public sealed class ServisFabrikasi : IDisposable
     public PoliceServisi Police { get; }
     public OdemeServisi Odeme { get; }
     public HasarServisi Hasar { get; }
+    public OzetServisi Ozet { get; }
 
     public ServisFabrikasi()
     {
@@ -39,10 +40,11 @@ public sealed class ServisFabrikasi : IDisposable
         Arac = new AracServisi(aracRepo, musteriRepo, new Repository<AracPolicesi>(_context), Oturum);
         Police = new PoliceServisi(policeRepo, musteriRepo, aracRepo, odemeRepo, Oturum);
         Odeme = new OdemeServisi(odemeRepo, policeRepo, Oturum);
-        Hasar = new HasarServisi(new Repository<HasarDosyasi>(_context), policeRepo, new YedekliYapayZekaServisi(new GeminiServisi(), new OllamaServisi()), Oturum);
+        var hasarRepo = new Repository<HasarDosyasi>(_context);
+        Hasar = new HasarServisi(hasarRepo, policeRepo, new YedekliYapayZekaServisi(new GeminiServisi(), new OllamaServisi()), Oturum);
+        Ozet = new OzetServisi(musteriRepo, policeRepo, odemeRepo, hasarRepo);
     }
 
-    /// <summary>Veritabanına ulaşılabiliyor mu? (Açılışta kontrol için)</summary>
     /// <summary>
     /// Veritabanına bağlanılabiliyor mu? LocalDB bir süre kullanılmayınca kendini kapatır;
     /// ilk bağlantıda yeniden açılması zaman alabildiği için 3 kez denenir.
