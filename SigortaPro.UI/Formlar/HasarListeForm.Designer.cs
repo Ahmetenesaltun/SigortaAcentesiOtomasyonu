@@ -23,6 +23,7 @@ namespace SigortaPro.UI.Formlar
             btnSil = new DevExpress.XtraEditors.SimpleButton();
             btnYenile = new DevExpress.XtraEditors.SimpleButton();
             btnAnaliz = new DevExpress.XtraEditors.SimpleButton();
+            btnExcel = new DevExpress.XtraEditors.SimpleButton();
             gridHasarlar = new DevExpress.XtraGrid.GridControl();
             gridViewHasarlar = new DevExpress.XtraGrid.Views.Grid.GridView();
             colPoliceNo = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -48,6 +49,7 @@ namespace SigortaPro.UI.Formlar
             // pnlButonlar
             // 
             pnlButonlar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlButonlar.Controls.Add(btnExcel);
             pnlButonlar.Controls.Add(btnAnaliz);
             pnlButonlar.Controls.Add(btnYenile);
             pnlButonlar.Controls.Add(btnSil);
@@ -105,6 +107,15 @@ namespace SigortaPro.UI.Formlar
             btnAnaliz.TabIndex = 4;
             btnAnaliz.Text = "Yapay Zeka ile Analiz Et";
             btnAnaliz.Click += btnAnaliz_Click;
+            // 
+            // btnExcel
+            // 
+            btnExcel.Location = new Point(738, 8);
+            btnExcel.Name = "btnExcel";
+            btnExcel.Size = new Size(120, 30);
+            btnExcel.TabIndex = 20;
+            btnExcel.Text = "Excel'e Aktar";
+            btnExcel.Click += btnExcel_Click;
             // 
             // gridHasarlar
             // 
@@ -254,6 +265,7 @@ namespace SigortaPro.UI.Formlar
         private DevExpress.XtraGrid.Columns.GridColumn colDurum;
         private DevExpress.XtraEditors.Repository.RepositoryItemImageComboBox repoDurum;
         private DevExpress.XtraEditors.SimpleButton btnAnaliz;
+        private DevExpress.XtraEditors.SimpleButton btnExcel;
         private DevExpress.XtraGrid.Columns.GridColumn colRisk;
         private DevExpress.XtraGrid.Columns.GridColumn colOzet;
         private DevExpress.XtraEditors.Repository.RepositoryItemImageComboBox repoRisk;

@@ -95,4 +95,7 @@ public partial class AracListeForm : XtraForm
     }
 
     private void btnYenile_Click(object sender, EventArgs e) => Listele(SeciliArac?.Id);
+
+    /// <summary>Listeyi Excel dosyasına aktarır (veri SQL Server'da kalır).</summary>
+    private void btnExcel_Click(object sender, EventArgs e) => ExcelAktarici.Aktar(gridAraclar, "Araclar");
 }

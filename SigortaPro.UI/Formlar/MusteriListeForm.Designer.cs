@@ -22,6 +22,7 @@ namespace SigortaPro.UI.Formlar
             btnDuzenle = new DevExpress.XtraEditors.SimpleButton();
             btnSil = new DevExpress.XtraEditors.SimpleButton();
             btnYenile = new DevExpress.XtraEditors.SimpleButton();
+            btnExcel = new DevExpress.XtraEditors.SimpleButton();
             gridMusteriler = new DevExpress.XtraGrid.GridControl();
             gridViewMusteriler = new DevExpress.XtraGrid.Views.Grid.GridView();
             colAd = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -40,6 +41,7 @@ namespace SigortaPro.UI.Formlar
             // pnlButonlar
             // 
             pnlButonlar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlButonlar.Controls.Add(btnExcel);
             pnlButonlar.Controls.Add(btnYenile);
             pnlButonlar.Controls.Add(btnSil);
             pnlButonlar.Controls.Add(btnDuzenle);
@@ -85,6 +87,15 @@ namespace SigortaPro.UI.Formlar
             btnYenile.TabIndex = 3;
             btnYenile.Text = "Yenile";
             btnYenile.Click += btnYenile_Click;
+            // 
+            // btnExcel
+            // 
+            btnExcel.Location = new Point(482, 8);
+            btnExcel.Name = "btnExcel";
+            btnExcel.Size = new Size(120, 30);
+            btnExcel.TabIndex = 20;
+            btnExcel.Text = "Excel'e Aktar";
+            btnExcel.Click += btnExcel_Click;
             // 
             // gridMusteriler
             // 
@@ -190,6 +201,7 @@ namespace SigortaPro.UI.Formlar
         private DevExpress.XtraEditors.SimpleButton btnDuzenle;
         private DevExpress.XtraEditors.SimpleButton btnSil;
         private DevExpress.XtraEditors.SimpleButton btnYenile;
+        private DevExpress.XtraEditors.SimpleButton btnExcel;
         private DevExpress.XtraGrid.GridControl gridMusteriler;
         private DevExpress.XtraGrid.Views.Grid.GridView gridViewMusteriler;
         private DevExpress.XtraGrid.Columns.GridColumn colAd;

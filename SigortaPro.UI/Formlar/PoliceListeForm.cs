@@ -122,4 +122,7 @@ public partial class PoliceListeForm : XtraForm
     }
 
     private void btnYenile_Click(object sender, EventArgs e) => Listele(SeciliPolice?.Id);
+
+    /// <summary>Listeyi Excel dosyasına aktarır (veri SQL Server'da kalır).</summary>
+    private void btnExcel_Click(object sender, EventArgs e) => ExcelAktarici.Aktar(gridPoliceler, "Policeler");
 }

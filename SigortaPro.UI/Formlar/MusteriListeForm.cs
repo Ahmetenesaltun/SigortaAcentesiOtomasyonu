@@ -98,4 +98,7 @@ public partial class MusteriListeForm : XtraForm
     }
 
     private void btnYenile_Click(object sender, EventArgs e) => Listele(SeciliMusteri?.Id);
+
+    /// <summary>Listeyi Excel dosyasına aktarır (veri SQL Server'da kalır).</summary>
+    private void btnExcel_Click(object sender, EventArgs e) => ExcelAktarici.Aktar(gridMusteriler, "Musteriler");
 }

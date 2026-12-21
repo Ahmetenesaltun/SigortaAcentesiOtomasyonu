@@ -162,4 +162,7 @@ public partial class OdemeForm : XtraForm
             e.Appearance.ForeColor = Color.SeaGreen;
         }
     }
+
+    /// <summary>Listeyi Excel dosyasına aktarır (veri SQL Server'da kalır).</summary>
+    private void btnExcel_Click(object sender, EventArgs e) => ExcelAktarici.Aktar(gridTaksitler, "Taksitler");
 }

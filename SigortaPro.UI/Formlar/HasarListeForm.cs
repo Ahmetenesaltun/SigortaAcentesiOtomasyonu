@@ -162,4 +162,7 @@ public partial class HasarListeForm : XtraForm
     }
 
     private void btnYenile_Click(object sender, EventArgs e) => Listele(SeciliHasar?.Id);
+
+    /// <summary>Listeyi Excel dosyasına aktarır (veri SQL Server'da kalır).</summary>
+    private void btnExcel_Click(object sender, EventArgs e) => ExcelAktarici.Aktar(gridHasarlar, "HasarDosyalari");
 }

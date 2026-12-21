@@ -26,6 +26,7 @@ namespace SigortaPro.UI.Formlar
             btnOde = new DevExpress.XtraEditors.SimpleButton();
             btnSil = new DevExpress.XtraEditors.SimpleButton();
             btnYenile = new DevExpress.XtraEditors.SimpleButton();
+            btnExcel = new DevExpress.XtraEditors.SimpleButton();
             pnlAlt = new DevExpress.XtraEditors.PanelControl();
             lblOzet = new DevExpress.XtraEditors.LabelControl();
             gridTaksitler = new DevExpress.XtraGrid.GridControl();
@@ -56,6 +57,7 @@ namespace SigortaPro.UI.Formlar
             pnlUst.Controls.Add(btnPlanOlustur);
             pnlUst.Controls.Add(btnOde);
             pnlUst.Controls.Add(btnSil);
+            pnlUst.Controls.Add(btnExcel);
             pnlUst.Controls.Add(btnYenile);
             pnlUst.Dock = DockStyle.Top;
             pnlUst.Location = new Point(0, 0);
@@ -140,6 +142,15 @@ namespace SigortaPro.UI.Formlar
             btnYenile.TabIndex = 5;
             btnYenile.Text = "Yenile";
             btnYenile.Click += btnYenile_Click;
+            // 
+            // btnExcel
+            // 
+            btnExcel.Location = new Point(444, 48);
+            btnExcel.Name = "btnExcel";
+            btnExcel.Size = new Size(120, 30);
+            btnExcel.TabIndex = 20;
+            btnExcel.Text = "Excel'e Aktar";
+            btnExcel.Click += btnExcel_Click;
             // 
             // pnlAlt
             // 
@@ -268,6 +279,7 @@ namespace SigortaPro.UI.Formlar
         private DevExpress.XtraEditors.SimpleButton btnOde;
         private DevExpress.XtraEditors.SimpleButton btnSil;
         private DevExpress.XtraEditors.SimpleButton btnYenile;
+        private DevExpress.XtraEditors.SimpleButton btnExcel;
         private DevExpress.XtraEditors.PanelControl pnlAlt;
         private DevExpress.XtraEditors.LabelControl lblOzet;
         private DevExpress.XtraGrid.GridControl gridTaksitler;
