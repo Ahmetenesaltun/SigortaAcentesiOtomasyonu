@@ -28,6 +28,7 @@ namespace SigortaPro.UI
             UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI); // DevExpress tema
             DevExpress.XtraEditors.Controls.Localizer.Active = new TurkceLocalizer(); // Evet/Hayır/Tamam
             DevExpress.XtraGrid.Localization.GridLocalizer.Active = new TurkceGridLocalizer(); // Ara/Temizle
+            DevExpress.XtraPrinting.Localization.PreviewLocalizer.Active = new TurkceOnizlemeLocalizer(); // Rapor önizleme
 
             // Hiçbir formda yakalanmayan bir hata olursa program çökmek yerine mesaj gösterir.
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
