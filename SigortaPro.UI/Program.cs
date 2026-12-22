@@ -15,6 +15,15 @@ namespace SigortaPro.UI
         [STAThread]
         static void Main()
         {
+            // Tek kopya kuralı: program zaten açıksa ikinci kopya açılmaz, açık olan öne getirilir.
+            // (Kısayola birkaç kez tıklanınca kopyalar aynı anda veritabanına bağlanmaya çalışıp hata veriyordu.)
+            using var tekKopya = new Mutex(true, "SigortaPro_TekKopya", out bool ilkKopya);
+            if (!ilkKopya)
+            {
+                AcikKopyayiOneGetir();
+                return;
+            }
+
             ApplicationConfiguration.Initialize();
             UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI); // DevExpress tema
             DevExpress.XtraEditors.Controls.Localizer.Active = new TurkceLocalizer(); // Evet/Hayır/Tamam
@@ -56,5 +65,22 @@ namespace SigortaPro.UI
                 }
             }
         }
+
+        /// <summary>Zaten çalışan SigortaPro penceresini bulup simge durumundaysa açar ve öne getirir.</summary>
+        private static void AcikKopyayiOneGetir()
+        {
+            using var bu = System.Diagnostics.Process.GetCurrentProcess();
+            var acik = System.Diagnostics.Process.GetProcessesByName(bu.ProcessName)
+                .FirstOrDefault(p => p.Id != bu.Id && p.MainWindowHandle != IntPtr.Zero);
+            if (acik is null) return;
+            ShowWindow(acik.MainWindowHandle, 9); // 9 = SW_RESTORE
+            SetForegroundWindow(acik.MainWindowHandle);
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool SetForegroundWindow(IntPtr hWnd);
     }
 }

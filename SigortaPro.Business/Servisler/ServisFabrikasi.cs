@@ -49,7 +49,7 @@ public sealed class ServisFabrikasi : IDisposable
     /// <summary>
     /// Veritabanını kullanıma hazırlar. Veritabanı yoksa (ör. program yeni kurulduysa) tabloları ve
     /// demo verilerini migration'lardan oluşturur; varsa eksik migration'ları uygular, yoksa bir şey yapmaz.
-    /// LocalDB bir süre kullanılmayınca kendini kapattığı ve açılması zaman alabildiği için 3 kez denenir.
+    /// LocalDB bir süre kullanılmayınca kendini kapattığı ve açılması zaman alabildiği için 3 saniye arayla 5 kez denenir.
     /// </summary>
     public void VeritabaniniHazirla()
     {
@@ -60,9 +60,9 @@ public sealed class ServisFabrikasi : IDisposable
                 _context.Database.Migrate();
                 return;
             }
-            catch (Exception) when (deneme < 3)
+            catch (Exception) when (deneme < 5)
             {
-                Thread.Sleep(2000);
+                Thread.Sleep(3000);
             }
         }
     }
