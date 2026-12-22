@@ -41,8 +41,15 @@ namespace SigortaPro.UI
             }
             catch (Exception ex)
             {
+                // LocalDB, yönetici olarak açılan programlarda sık sık başlatılamıyor; kullanıcıya bunu söyle.
+                bool yonetici = new System.Security.Principal.WindowsPrincipal(
+                        System.Security.Principal.WindowsIdentity.GetCurrent())
+                    .IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+                string ipucu = yonetici
+                    ? "Program yönetici olarak açılmış. Lütfen kapatıp normal çift tıklamayla açın." + Environment.NewLine + Environment.NewLine
+                    : string.Empty;
                 XtraMessageBox.Show(
-                    "Veritabanına bağlanılamadı. SQL Server Express LocalDB'nin kurulu olduğunu ve appsettings.json dosyasını kontrol edin."
+                    ipucu + "Veritabanına bağlanılamadı. SQL Server Express LocalDB'nin kurulu olduğunu ve appsettings.json dosyasını kontrol edin."
                     + Environment.NewLine + Environment.NewLine + ex.Message,
                     "Bağlantı hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
