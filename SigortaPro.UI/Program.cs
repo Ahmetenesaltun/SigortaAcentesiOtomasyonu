@@ -10,7 +10,7 @@ namespace SigortaPro.UI
     {
         /// <summary>
         /// Uygulamanın giriş noktası:
-        /// 1) Görünümü ayarla  2) Veritabanına bağlan  3) Giriş ekranı  4) Ana form
+        /// 1) Görünümü ayarla  2) Veritabanını hazırla (yoksa oluştur)  3) Giriş ekranı  4) Ana form
         /// </summary>
         [STAThread]
         static void Main()
@@ -28,13 +28,12 @@ namespace SigortaPro.UI
             try
             {
                 servisler = new ServisFabrikasi();
-                if (!servisler.BaglantiVarMi())
-                    throw new InvalidOperationException("Veritabanı sunucusuna ulaşılamadı.");
+                servisler.VeritabaniniHazirla(); // İlk açılışta veritabanını ve demo verilerini oluşturur
             }
             catch (Exception ex)
             {
                 XtraMessageBox.Show(
-                    "Veritabanına bağlanılamadı. appsettings.json dosyasını ve LocalDB'nin kurulu olduğunu kontrol edin."
+                    "Veritabanına bağlanılamadı. SQL Server Express LocalDB'nin kurulu olduğunu ve appsettings.json dosyasını kontrol edin."
                     + Environment.NewLine + Environment.NewLine + ex.Message,
                     "Bağlantı hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;

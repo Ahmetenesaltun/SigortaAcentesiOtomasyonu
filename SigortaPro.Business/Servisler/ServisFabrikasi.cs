@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using SigortaPro.Business.YapayZeka;
 using SigortaPro.DataAccess;
 using SigortaPro.DataAccess.Repositories;
@@ -46,18 +47,24 @@ public sealed class ServisFabrikasi : IDisposable
     }
 
     /// <summary>
-    /// Veritabanına bağlanılabiliyor mu? LocalDB bir süre kullanılmayınca kendini kapatır;
-    /// ilk bağlantıda yeniden açılması zaman alabildiği için 3 kez denenir.
+    /// Veritabanını kullanıma hazırlar. Veritabanı yoksa (ör. program yeni kurulduysa) tabloları ve
+    /// demo verilerini migration'lardan oluşturur; varsa eksik migration'ları uygular, yoksa bir şey yapmaz.
+    /// LocalDB bir süre kullanılmayınca kendini kapattığı ve açılması zaman alabildiği için 3 kez denenir.
     /// </summary>
-    public bool BaglantiVarMi()
+    public void VeritabaniniHazirla()
     {
-        for (int deneme = 1; deneme <= 3; deneme++)
+        for (int deneme = 1; ; deneme++)
         {
-            if (_context.Database.CanConnect())
-                return true;
-            Thread.Sleep(2000);
+            try
+            {
+                _context.Database.Migrate();
+                return;
+            }
+            catch (Exception) when (deneme < 3)
+            {
+                Thread.Sleep(2000);
+            }
         }
-        return false;
     }
 
     public void Dispose() => _context.Dispose();
