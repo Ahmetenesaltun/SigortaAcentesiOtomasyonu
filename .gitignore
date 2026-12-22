@@ -28,3 +28,7 @@ packages/
 appsettings.json
 appsettings.*.json
 !appsettings.example.json
+
+# Kurulum çıktıları (setup.exe ve yayınlanan program büyük dosyalar, repoya girmez)
+Kurulum/yayin/
+Kurulum/Cikti/
