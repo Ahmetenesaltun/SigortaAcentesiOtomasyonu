@@ -6,9 +6,13 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Programın simgesi (exe dosyası, kısayollar, görev çubuğu) -->
+    <ApplicationIcon>sigortapro.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Simge pencerelerde kullanılmak üzere programın içine de gömülür -->
+    <EmbeddedResource Include="sigortapro.ico" />
     <!-- Bağlantı dizesi dosyası çıktı klasörüne kopyalanır (repoya girmez) -->
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

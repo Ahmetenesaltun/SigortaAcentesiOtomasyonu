@@ -17,6 +17,7 @@ public partial class HasarDuzenleForm : XtraForm
     public HasarDuzenleForm(HasarServisi hasarServisi, PoliceServisi policeServisi, HasarDosyasi? hasar)
     {
         InitializeComponent();
+        IconOptions.Icon = Simge.Uygulama; // başlık çubuğundaki simge
         _hasarServisi = hasarServisi;
         _duzenlenenHasar = hasar;
 

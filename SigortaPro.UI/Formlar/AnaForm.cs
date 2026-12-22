@@ -24,6 +24,7 @@ public partial class AnaForm : RibbonForm
     public AnaForm(ServisFabrikasi servisler, Personel personel)
     {
         InitializeComponent();
+        IconOptions.Icon = Simge.Uygulama; // başlık çubuğundaki simge
         _servisler = servisler;
         _personel = personel;
 

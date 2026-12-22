@@ -16,6 +16,7 @@ public partial class GirisForm : XtraForm
     public GirisForm(PersonelServisi personelServisi)
     {
         InitializeComponent();
+        IconOptions.Icon = Simge.Uygulama; // başlık çubuğundaki simge
         _personelServisi = personelServisi;
     }
 

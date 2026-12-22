@@ -28,6 +28,7 @@ public partial class PoliceDuzenleForm : XtraForm
                              AracServisi aracServisi, Police? police)
     {
         InitializeComponent();
+        IconOptions.Icon = Simge.Uygulama; // başlık çubuğundaki simge
         _policeServisi = policeServisi;
         _aracServisi = aracServisi;
         _duzenlenenPolice = police;

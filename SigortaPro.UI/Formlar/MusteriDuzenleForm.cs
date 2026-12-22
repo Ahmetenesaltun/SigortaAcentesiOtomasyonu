@@ -20,6 +20,7 @@ public partial class MusteriDuzenleForm : XtraForm
     public MusteriDuzenleForm(MusteriServisi musteriServisi, Musteri? musteri)
     {
         InitializeComponent();
+        IconOptions.Icon = Simge.Uygulama; // başlık çubuğundaki simge
         _musteriServisi = musteriServisi;
         _duzenlenenMusteri = musteri;
 

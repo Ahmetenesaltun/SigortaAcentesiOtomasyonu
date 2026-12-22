@@ -1,4 +1,4 @@
-; SigortaPro kurulum betiği (Inno Setup 6)
+﻿; SigortaPro kurulum betiği (Inno Setup 6)
 ; Derlemek için önce programı yayınlayın, sonra bu dosyayı Inno Setup ile derleyin:
 ;   dotnet publish SigortaPro.UI -c Release -r win-x64 --self-contained true -o Kurulum/yayin
 ;   (Kurulum/yayin içindeki appsettings.json'ı silin: içinde API anahtarı olabilir)
@@ -29,6 +29,8 @@ WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\{#UygulamaExe}
+; Setup dosyasının ve sihirbazın simgesi
+SetupIconFile=..\SigortaPro.UI\sigortapro.ico
 
 [Languages]
 Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"

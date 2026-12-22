@@ -17,6 +17,7 @@ public partial class AracDuzenleForm : XtraForm
     public AracDuzenleForm(AracServisi aracServisi, MusteriServisi musteriServisi, Arac? arac)
     {
         InitializeComponent();
+        IconOptions.Icon = Simge.Uygulama; // başlık çubuğundaki simge
         _aracServisi = aracServisi;
         _duzenlenenArac = arac;
 
