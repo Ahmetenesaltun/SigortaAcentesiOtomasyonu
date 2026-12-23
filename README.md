@@ -12,15 +12,19 @@ Nesne Tabanlı Programlama dersi dönem projesi olarak geliştirilmiştir.
 - **Hasar dosyaları:** hasar kaydı ve durumu (Açık, İnceleniyor, Onaylandı, Reddedildi).
 - **Yapay zeka ile hasar analizi:** açıklamanın özeti ve risk seviyesi tek tıkla çıkarılır ve kaydedilir.
 - **Poliçe raporu (XtraReports):** türe göre gruplanmış liste, ara ve genel toplam; PDF olarak dışa aktarılabilir.
+- **Gösterge paneli:** girişte açılır; müşteri, aktif poliçe, tahsilat, geciken taksit ve açık hasar özeti, poliçe türlerine göre pasta ve çubuk grafik, vadesi yaklaşan taksitler.
+- **Excel'e aktarma:** müşteri, araç, poliçe, taksit ve hasar listeleri `.xlsx` dosyasına yazılır. Veriler SQL Server'da kalır; Excel yalnızca çıktıdır.
+- **Kurulum dosyası:** Inno Setup ile hazırlanan tek dosyalık setup (.exe).
 - **Girdi doğrulama ve anlamlı hata mesajları:** TC kimlik no, telefon, e-posta, plaka, tarih ve tutar kontrolleri; tüm hatalar tek mesajda listelenir.
 
 ## Kullanılan Teknolojiler
 | Alan | Teknoloji |
 |---|---|
 | Dil / platform | C#, Windows Forms, .NET 10 |
-| Arayüz | DevExpress WinForms 26.1 (Ribbon, GridControl, LayoutControl, XtraReports, XtraMessageBox) |
+| Arayüz | DevExpress WinForms 26.1 (Ribbon, GridControl, LayoutControl, XtraReports, ChartControl, XtraMessageBox) |
 | Veritabanı | SQL Server LocalDB + Entity Framework Core 10 (Code First, migration) |
 | Yapay zeka | Google Gemini API (`HttpClient`) + yedek olarak yerel model: Ollama ile Gemma (`gemma4:e4b`) |
+| Kurulum dosyası | Inno Setup 6 |
 
 ## Proje Yapısı (Katmanlı Mimari)
 | Proje | Görevi |
@@ -28,7 +32,7 @@ Nesne Tabanlı Programlama dersi dönem projesi olarak geliştirilmiştir.
 | **SigortaPro.Entities** | Veri sınıfları: `Kisi` → `Musteri`, `Personel`; `Police` → `KaskoPolicesi`, `TrafikPolicesi`, `KonutPolicesi`, `SaglikPolicesi`; `Arac`, `Odeme`, `HasarDosyasi` |
 | **SigortaPro.DataAccess** | `SigortaDbContext`, tablo ayarları, migration, örnek veriler, generic `IRepository<T>` / `Repository<T>` |
 | **SigortaPro.Business** | Servisler, iş kuralları, doğrulama, özel hata sınıfları, yapay zeka servisleri |
-| **SigortaPro.UI** | DevExpress formları ve rapor |
+| **SigortaPro.UI** | DevExpress formları, gösterge paneli, rapor ve Excel'e aktarma |
 
 Bağımlılık yönü: `UI → Business → DataAccess → Entities`. Arayüz veritabanına doğrudan erişmez.
 
@@ -45,7 +49,7 @@ Bağımlılık yönü: `UI → Business → DataAccess → Entities`. Arayüz ve
 | Abstract class | `Kisi`, `Police`, `ServisTemeli<T>`, `SigortaProException`, `YapayZekaServisiTemeli` |
 | Interface | `IPrimHesaplanabilir`, `IRepository<T>`, `IYapayZekaServisi` |
 | Generic yapılar | `Repository<T>`, `ServisTemeli<T>`, ana formdaki `FormuAc<T>()` |
-| Koleksiyonlar / LINQ | Listeleme, filtreleme, rapor satırları, taksit toplamları |
+| Koleksiyonlar / LINQ | `OzetServisi` (Count, Sum, GroupBy), listeleme, filtreleme, rapor satırları, taksit toplamları |
 | Hata yönetimi | `DogrulamaException`, `IsKuraliException`, `KayitBulunamadiException`, `YapayZekaException` + `try/catch` |
 
 ### Yapay zeka mimarisi
@@ -54,7 +58,19 @@ Bağımlılık yönü: `UI → Business → DataAccess → Entities`. Arayüz ve
 - `OllamaServisi`: bilgisayardaki yerel modeli çağırır; internet gerekmez, veri bilgisayardan çıkmaz.
 - `YedekliYapayZekaServisi`: önce Gemini'yi, olmazsa yerel modeli dener.
 
-## Kurulum
+## Kurulum Dosyası ile Kurulum (kullanmak için)
+1. `SigortaPro_Kurulum.exe` dosyasını çalıştırın ve adımları izleyin. .NET dosyanın içindedir, yönetici izni gerekmez.
+2. Bilgisayarda **SQL Server LocalDB** bulunmalıdır; yoksa kurulum uyarır.
+3. Program ilk açılışta veritabanını ve demo verilerini kendisi oluşturur.
+
+Yapay zeka analizi için `%LOCALAPPDATA%\Programs\SigortaPro\appsettings.json` dosyasına Gemini anahtarı yazılmalı ya da Ollama kurulu olmalıdır.
+Kurulum dosyası boyutu nedeniyle depoda yoktur. Üretmek için depo klasöründe (Inno Setup 6 kurulu olmalı):
+```powershell
+dotnet publish SigortaPro.UI -c Release -r win-x64 --self-contained true -o Kurulum/yayin
+```
+Ardından `Kurulum\SigortaPro.iss` dosyası Inno Setup ile derlenir; çıktı `Kurulum\Cikti` klasörüne yazılır.
+
+## Kaynak Koddan Kurulum (geliştirmek için)
 ### Gerekenler
 1. **Visual Studio 2022 veya üstü**, ".NET masaüstü geliştirme" iş yüküyle (.NET 10 SDK).
 2. **SQL Server LocalDB** (Visual Studio ile birlikte gelir).
@@ -75,14 +91,8 @@ Yapay zeka için 4 ve 5'ten en az biri gerekir. İkisi de varsa önce Gemini kul
    Copy-Item SigortaPro.UI\appsettings.example.json SigortaPro.UI\appsettings.json
    ```
    Gemini kullanılacaksa `"ApiKey"` değerine anahtarı yapıştırın. Bu dosya `.gitignore`'dadır; anahtar GitHub'a gitmez.
-3. Veritabanını oluşturun (tablolar ve örnek veriler gelir):
-   ```powershell
-   dotnet tool install --global dotnet-ef
-   ```
-   ```powershell
-   dotnet ef database update --project SigortaPro.DataAccess
-   ```
-4. `SigortaPro.sln` dosyasını Visual Studio'da açın ve **F5** ile çalıştırın (başlangıç projesi `SigortaPro.UI`).
+3. `SigortaPro.sln` dosyasını Visual Studio'da açın ve **F5** ile çalıştırın (başlangıç projesi `SigortaPro.UI`).
+   Veritabanı, tablolar ve örnek veriler **ilk açılışta otomatik oluşur**. Elle oluşturmak isteyenler `dotnet ef database update --project SigortaPro.DataAccess` komutunu kullanabilir (`dotnet-ef` aracı gerekir).
 
 ### Demo kullanıcıları
 | Kullanıcı adı | Şifre | Rol |
@@ -92,5 +102,6 @@ Yapay zeka için 4 ve 5'ten en az biri gerekir. İkisi de varsa önce Gemini kul
 
 ## Notlar
 - DevExpress deneme sürümünde açılışta "Trial Version" penceresi ve raporlarda deneme damgası görünür; bu normaldir.
-- "Veritabanına bağlanılamadı" hatası alınırsa LocalDB'nin kurulu olduğu ve 3. adımın yapıldığı kontrol edilmelidir.
+- **Program (ve Visual Studio) yönetici olarak çalıştırılmamalıdır.** Yönetici olarak açılınca LocalDB başlatılamaz ve "Veritabanına bağlanılamadı" hatası çıkar; normal çift tıklamayla açın.
+- Hata sürerse LocalDB'nin kurulu olduğu ve `appsettings.json` dosyasının bulunduğu kontrol edilmelidir.
 - Bu projenin geliştirilmesinde yapay zeka (Claude) desteği alınmıştır.
