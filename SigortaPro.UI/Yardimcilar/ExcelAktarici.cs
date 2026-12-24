@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.IO;
-using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraPrinting;
 
@@ -21,7 +20,8 @@ internal static class ExcelAktarici
             return;
         }
 
-        using var dialog = new XtraSaveFileDialog
+        // Windows'un kendi penceresi kullanılır: düğmeleri Windows'un dilinde (Türkçe) gelir.
+        using var dialog = new SaveFileDialog
         {
             Title = "Excel'e Aktar",
             Filter = "Excel dosyası (*.xlsx)|*.xlsx",

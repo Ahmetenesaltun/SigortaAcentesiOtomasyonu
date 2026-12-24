@@ -1,6 +1,7 @@
 using SigortaPro.Business.Exceptions;
 using SigortaPro.DataAccess.Repositories;
 using SigortaPro.Entities;
+using SigortaPro.Entities.Enums;
 
 namespace SigortaPro.Business.Servisler;
 
@@ -56,8 +57,44 @@ public class PoliceServisi : ServisTemeli<Police>
     {
         DogrulaVeFirlat(police);
         AraciYukle(police);
-        police.PrimiGuncelle();      // Bilgiler değiştiyse prim yeniden hesaplanır
+
+        // İptal edilen veya süresi dolan poliçenin primi artık değişmez.
+        if (police.Durum == PoliceDurumu.Aktif)
+        {
+            decimal eskiPrim = police.Prim;
+            police.PrimiGuncelle();      // Bilgiler değiştiyse prim yeniden hesaplanır
+            if (police.Prim != eskiPrim)
+                TaksitleriUyarla(police);
+        }
         Calistir(() => Repo.Guncelle(police));
+    }
+
+    /// <summary>
+    /// Prim değişince taksit toplamı da yeni primle aynı kalsın diye kalan tutarı
+    /// ödenmemiş taksitlere eşit böler. Ödenmiş taksitlere dokunulmaz.
+    /// </summary>
+    private void TaksitleriUyarla(Police police)
+    {
+        List<Odeme> taksitler = _odemeRepo.Bul(o => o.PoliceId == police.Id);
+        if (taksitler.Count == 0) return; // Taksit planı henüz yok
+
+        List<Odeme> odenmemis = taksitler.Where(o => !o.OdendiMi).OrderBy(o => o.TaksitNo).ToList();
+        decimal odenen = taksitler.Where(o => o.OdendiMi).Sum(o => o.Tutar);
+        decimal kalan = police.Prim - odenen;
+
+        if (odenmemis.Count == 0 || kalan <= 0)
+        {
+            decimal yeniPrim = police.Prim;
+            Repo.DegisiklikleriGeriAl();
+            throw new IsKuraliException(
+                $"Bu değişiklikle prim {yeniPrim:n2} TL oluyor, ama poliçenin {odenen:n2} TL'lik taksiti ödenmiş. " +
+                "Kalan taksitlere bölünecek tutar olmadığı için değişiklik kaydedilmedi.");
+        }
+
+        decimal pay = Math.Round(kalan / odenmemis.Count, 2);
+        foreach (Odeme taksit in odenmemis)
+            taksit.Tutar = pay;
+        odenmemis[^1].Tutar = kalan - pay * (odenmemis.Count - 1); // Kuruş farkı son taksitte
     }
 
     protected override void Dogrula(Police police, List<string> hatalar)

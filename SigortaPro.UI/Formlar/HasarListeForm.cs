@@ -62,7 +62,10 @@ public partial class HasarListeForm : XtraForm
 
     private void btnDuzenle_Click(object sender, EventArgs e) => SeciliyiDuzenle();
 
-    private void gridViewHasarlar_DoubleClick(object sender, EventArgs e) => SeciliyiDuzenle();
+    private void gridViewHasarlar_DoubleClick(object sender, EventArgs e)
+    {
+        if (btnDuzenle.Enabled) SeciliyiDuzenle(); // Analiz sürerken düzenleme kapalı
+    }
 
     private void SeciliyiDuzenle()
     {
@@ -118,25 +121,32 @@ public partial class HasarListeForm : XtraForm
             !Mesaj.Onay("Bu dosya daha önce analiz edilmiş. Yeniden analiz edilsin mi?"))
             return;
 
-        btnAnaliz.Enabled = false;
+        // Analiz sürerken aynı dosya silinmesin veya değiştirilmesin.
+        bool silmeAcik = btnSil.Enabled;
+        btnSil.Enabled = btnDuzenle.Enabled = btnAnaliz.Enabled = false;
         btnAnaliz.Text = "Analiz ediliyor...";
         UseWaitCursor = true;
         try
         {
             HasarAnalizi analiz = await _hasarServisi.AnalizEtAsync(hasar.Id);
+            if (IsDisposed) return; // Beklerken sekme kapatıldı: sonuç kaydedildi, gösterilecek ekran yok.
             Listele(hasar.Id);
             Mesaj.Bilgi($"Risk seviyesi: {RiskMetni(analiz.Risk)}{Environment.NewLine}{Environment.NewLine}" +
                         $"{analiz.Ozet}{Environment.NewLine}{Environment.NewLine}Analizi yapan: {analiz.Kaynak}");
         }
         catch (Exception ex)
         {
-            Mesaj.Hata(ex);
+            if (!IsDisposed) Mesaj.Hata(ex);
         }
         finally
         {
-            UseWaitCursor = false;
-            btnAnaliz.Text = "Yapay Zeka ile Analiz Et";
-            btnAnaliz.Enabled = true;
+            if (!IsDisposed)
+            {
+                UseWaitCursor = false;
+                btnAnaliz.Text = "Yapay Zeka ile Analiz Et";
+                btnAnaliz.Enabled = btnDuzenle.Enabled = true;
+                btnSil.Enabled = silmeAcik;
+            }
         }
     }
 
