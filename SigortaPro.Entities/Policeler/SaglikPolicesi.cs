@@ -20,4 +20,8 @@ public class SaglikPolicesi : Police
 
         return prim;
     }
+
+    // Aradan bir yıl geçtiği için sigortalının yaşı bir artar.
+    protected override Police OzelAlanlariKopyala() =>
+        new SaglikPolicesi { SigortaliYasi = SigortaliYasi + 1, KronikHastalikVarMi = KronikHastalikVarMi };
 }

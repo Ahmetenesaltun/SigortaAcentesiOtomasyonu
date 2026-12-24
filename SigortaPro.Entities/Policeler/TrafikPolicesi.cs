@@ -23,4 +23,7 @@ public class TrafikPolicesi : AracPolicesi
 
         return tabanPrim * HasarsizlikCarpani();
     }
+
+    protected override Police OzelAlanlariKopyala() =>
+        new TrafikPolicesi { AracId = AracId, HasarsizlikKademesi = HasarsizlikKademesi };
 }

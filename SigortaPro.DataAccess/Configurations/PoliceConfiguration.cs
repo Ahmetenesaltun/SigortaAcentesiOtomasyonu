@@ -32,6 +32,12 @@ public class PoliceConfiguration : IEntityTypeConfiguration<Police>
                .WithMany(m => m.Policeler)
                .HasForeignKey(p => p.MusteriId)
                .OnDelete(DeleteBehavior.Cascade);
+
+        // Bire-bir (tablo kendine bağlı): Bir poliçe en fazla bir kez yenilenebilir.
+        builder.HasOne<Police>()
+               .WithOne()
+               .HasForeignKey<Police>(p => p.OncekiPoliceId)
+               .OnDelete(DeleteBehavior.Restrict);
     }
 }
 

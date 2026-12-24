@@ -19,4 +19,7 @@ public class KaskoPolicesi : AracPolicesi
 
         return prim * HasarsizlikCarpani();
     }
+
+    protected override Police OzelAlanlariKopyala() =>
+        new KaskoPolicesi { AracId = AracId, HasarsizlikKademesi = HasarsizlikKademesi };
 }

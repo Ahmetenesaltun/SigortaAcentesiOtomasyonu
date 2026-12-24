@@ -97,6 +97,58 @@ public class PoliceServisi : ServisTemeli<Police>
         odenmemis[^1].Tutar = kalan - pay * (odenmemis.Count - 1); // Kuruş farkı son taksitte
     }
 
+    /// <summary>Bitişine bu kadar gün kala poliçe yenilenebilir.</summary>
+    public const int YenilemeGunu = 30;
+
+    /// <summary>
+    /// Süresi dolmuş veya 30 gün içinde dolacak, iptal edilmemiş ve henüz yenilenmemiş poliçeler
+    /// (bitişi en yakın olan başta).
+    /// </summary>
+    public List<Police> YenilenebilirPoliceler()
+    {
+        DateTime sinir = DateTime.Today.AddDays(YenilemeGunu);
+        List<Police> tumu = Listele();
+        HashSet<int> yenilenenler = tumu.Where(p => p.OncekiPoliceId.HasValue)
+                                        .Select(p => p.OncekiPoliceId!.Value).ToHashSet();
+
+        return tumu.Where(p => p.Durum != PoliceDurumu.IptalEdildi
+                               && p.BitisTarihi <= sinir
+                               && !yenilenenler.Contains(p.Id))
+                   .OrderBy(p => p.BitisTarihi).ToList();
+    }
+
+    /// <summary>
+    /// Poliçeyi bir yıl için yeniler: aynı bilgilerle, yeni numara ve güncel primle yeni bir poliçe açar.
+    /// Eski poliçe geçmiş kaydı olarak kalır.
+    /// </summary>
+    public Police Yenile(int policeId)
+    {
+        Police eski = Getir(policeId);
+
+        if (eski.Durum == PoliceDurumu.IptalEdildi)
+            throw new IsKuraliException($"{eski.PoliceNo} numaralı poliçe iptal edilmiş, yenilenemez.");
+
+        Police? yenisi = Repo.Bul(p => p.OncekiPoliceId == policeId).FirstOrDefault();
+        if (yenisi is not null)
+            throw new IsKuraliException($"{eski.PoliceNo} numaralı poliçe zaten {yenisi.PoliceNo} numarasıyla yenilenmiş.");
+
+        if (eski.BitisTarihi > DateTime.Today.AddDays(YenilemeGunu))
+            throw new IsKuraliException(
+                $"{eski.PoliceNo} numaralı poliçe {eski.BitisTarihi:dd.MM.yyyy} tarihinde bitiyor. " +
+                $"Poliçe, bitişine en fazla {YenilemeGunu} gün kala yenilenebilir.");
+
+        // Yeni dönem eskisinin bittiği gün başlar; süresi çoktan dolduysa bugün başlar.
+        DateTime baslangic = eski.BitisTarihi > DateTime.Today ? eski.BitisTarihi : DateTime.Today;
+        Police yeni = eski.YenilemeOlustur(baslangic);
+
+        // Süresi dolan eski poliçenin durumu da aynı kayıt işleminde güncellenir.
+        if (eski.BitisTarihi <= DateTime.Today)
+            eski.Durum = PoliceDurumu.SuresiDoldu;
+
+        Ekle(yeni);
+        return yeni;
+    }
+
     protected override void Dogrula(Police police, List<string> hatalar)
     {
         if (_musteriRepo.IdIleGetir(police.MusteriId) is null)
@@ -139,6 +191,10 @@ public class PoliceServisi : ServisTemeli<Police>
 
     protected override void SilmeKontrolu(Police police)
     {
+        Police? yenisi = Repo.Bul(p => p.OncekiPoliceId == police.Id).FirstOrDefault();
+        if (yenisi is not null)
+            throw new IsKuraliException($"{police.PoliceNo} numaralı poliçe {yenisi.PoliceNo} ile yenilenmiş, silinemez.");
+
         if (_odemeRepo.Bul(o => o.PoliceId == police.Id && o.OdendiMi).Count > 0)
             throw new IsKuraliException(
                 $"{police.PoliceNo} numaralı poliçenin ödenmiş taksiti var, silinemez. Bunun yerine poliçeyi iptal edin.");

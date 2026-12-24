@@ -30,4 +30,8 @@ public class KonutPolicesi : Police
 
         return prim * depremCarpani;
     }
+
+    // Aradan bir yıl geçtiği için bina yaşı bir artar.
+    protected override Police OzelAlanlariKopyala() =>
+        new KonutPolicesi { Metrekare = Metrekare, BinaYasi = BinaYasi + 1, DepremBolgesi = DepremBolgesi };
 }

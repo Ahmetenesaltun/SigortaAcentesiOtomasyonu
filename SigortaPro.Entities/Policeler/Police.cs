@@ -22,6 +22,9 @@ public abstract class Police : IPrimHesaplanabilir
 
     public PoliceDurumu Durum { get; set; } = PoliceDurumu.Aktif;
 
+    /// <summary>Bu poliçe bir yenileme ise yenilenen (önceki) poliçenin Id'si, değilse boş.</summary>
+    public int? OncekiPoliceId { get; set; }
+
     public List<Odeme> Odemeler { get; set; } = new();
     public List<HasarDosyasi> HasarDosyalari { get; set; } = new();
 
@@ -36,4 +39,21 @@ public abstract class Police : IPrimHesaplanabilir
     {
         Prim = Math.Round(PrimHesapla(), 2);
     }
+
+    /// <summary>
+    /// Yenileme için bir yıllık yeni poliçe hazırlar. Ortak alanlar burada, türe özel alanlar
+    /// alt sınıfın OzelAlanlariKopyala() metodunda doldurulur (çok biçimlilik).
+    /// </summary>
+    public Police YenilemeOlustur(DateTime baslangic)
+    {
+        Police yeni = OzelAlanlariKopyala();
+        yeni.MusteriId = MusteriId;
+        yeni.OncekiPoliceId = Id;
+        yeni.BaslangicTarihi = baslangic;
+        yeni.BitisTarihi = baslangic.AddYears(1);
+        return yeni;
+    }
+
+    /// <summary>Kendi türünden yeni bir nesne oluşturup türe özel alanları aktarır.</summary>
+    protected abstract Police OzelAlanlariKopyala();
 }

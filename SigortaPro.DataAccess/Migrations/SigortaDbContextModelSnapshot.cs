@@ -412,6 +412,9 @@ namespace SigortaPro.DataAccess.Migrations
                     b.Property<int>("MusteriId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("OncekiPoliceId")
+                        .HasColumnType("int");
+
                     b.Property<string>("PoliceNo")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -429,6 +432,10 @@ namespace SigortaPro.DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("MusteriId");
+
+                    b.HasIndex("OncekiPoliceId")
+                        .IsUnique()
+                        .HasFilter("[OncekiPoliceId] IS NOT NULL");
 
                     b.HasIndex("PoliceNo")
                         .IsUnique();
@@ -595,6 +602,11 @@ namespace SigortaPro.DataAccess.Migrations
                         .HasForeignKey("MusteriId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("SigortaPro.Entities.Police", null)
+                        .WithOne()
+                        .HasForeignKey("SigortaPro.Entities.Police", "OncekiPoliceId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Musteri");
                 });
