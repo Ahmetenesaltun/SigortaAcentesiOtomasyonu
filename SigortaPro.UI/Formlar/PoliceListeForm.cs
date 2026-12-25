@@ -33,6 +33,8 @@ public partial class PoliceListeForm : XtraForm
         btnSil.Enabled = silmeYetkisiVar;
         EnumMetinleri.PoliceDurumlariniDoldur(repoDurum);
 
+        // Başka sekmeden dönünce liste güncellenir (ör. bir poliçe yenilendiyse).
+        Activated += (_, _) => Listele(SeciliPolice?.Id);
         Listele();
     }
 

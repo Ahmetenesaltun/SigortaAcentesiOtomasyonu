@@ -45,6 +45,7 @@ public partial class AnaForm : RibbonForm
         btnMusteriler.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_customer.svg");
         btnAraclar.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/icon%20builder/travel_car.svg");
         btnPoliceler.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_contract.svg");
+        btnPoliceYenileme.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/xaf/action_refresh.svg");
         btnOdemeler.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/outlook%20inspired/payment.svg");
         btnHasarlar.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_attention.svg");
         btnPoliceRaporu.ImageOptions.SvgImage = ikonlar.GetSvgImage("svgimages/business%20objects/bo_report.svg");
@@ -91,6 +92,11 @@ public partial class AnaForm : RibbonForm
     private void btnPoliceler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
     {
         FormuAc(() => new PoliceListeForm(_servisler.Police, _servisler.Musteri, _servisler.Arac, _personel.YoneticiMi));
+    }
+
+    private void btnPoliceYenileme_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        FormuAc(() => new PoliceYenilemeForm(_servisler.Police));
     }
 
     private void btnOdemeler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
