@@ -8,6 +8,7 @@ Nesne Tabanlı Programlama dersi dönem projesi olarak geliştirilmiştir.
 - **Rollü giriş:** Yönetici ve Personel. Kayıt silme yetkisi sadece yöneticidedir. Şifreler SHA-256 özeti olarak saklanır.
 - **Müşteri ve araç yönetimi:** ekleme, düzenleme, silme, arama (DevExpress GridControl + LayoutControl).
 - **Poliçe yönetimi:** Kasko, Trafik, Konut ve Sağlık poliçeleri. Form seçilen türe göre değişir, **prim otomatik hesaplanır**, poliçe numarası otomatik verilir.
+- **Poliçe yenileme:** süresi dolan veya 30 gün içinde dolacak poliçeler listelenir; seçilen poliçe tek tıkla, yeni numara ve güncel primle bir yıllığına yenilenir. Eski poliçe geçmiş kaydı olarak kalır.
 - **Ödeme / taksit:** primi taksitlere bölme, taksit ödeme; vadesi geçen taksitler kırmızı, ödenenler yeşil gösterilir.
 - **Hasar dosyaları:** hasar kaydı ve durumu (Açık, İnceleniyor, Onaylandı, Reddedildi).
 - **Yapay zeka ile hasar analizi:** açıklamanın özeti ve risk seviyesi tek tıkla çıkarılır ve kaydedilir.
@@ -39,13 +40,14 @@ Bağımlılık yönü: `UI → Business → DataAccess → Entities`. Arayüz ve
 ### Veritabanı tabloları
 `Musteriler`, `Personeller`, `Araclar`, `Policeler` (dört poliçe türü tek tabloda, TPH), `Odemeler`, `HasarDosyalari`.
 İlişkiler: Müşteri → Araç, Müşteri → Poliçe, Araç → Kasko/Trafik poliçesi, Poliçe → Ödeme, Poliçe → Hasar dosyası.
+Yenilenen poliçe, önceki poliçesini `OncekiPoliceId` alanında tutar.
 
 ## OOP Kavramları Nerede?
 | Kavram | Örnek |
 |---|---|
 | Kapsülleme | `Kisi` (Ad/Soyad property'leri), `Police.Prim` (`private set`, sadece `PrimiGuncelle()` ile değişir) |
 | Kalıtım | `Kisi` → `Musteri`, `Personel`; `Police` → `AracPolicesi` → `KaskoPolicesi`, `TrafikPolicesi` |
-| Çok biçimlilik | Her poliçe türü `PrimHesapla()` metodunu override eder; servisler `Dogrula()` metodunu override eder |
+| Çok biçimlilik | Her poliçe türü `PrimHesapla()` ve `OzelAlanlariKopyala()` (yenileme) metotlarını override eder; servisler `Dogrula()` metodunu override eder |
 | Abstract class | `Kisi`, `Police`, `ServisTemeli<T>`, `SigortaProException`, `YapayZekaServisiTemeli` |
 | Interface | `IPrimHesaplanabilir`, `IRepository<T>`, `IYapayZekaServisi` |
 | Generic yapılar | `Repository<T>`, `ServisTemeli<T>`, ana formdaki `FormuAc<T>()` |
