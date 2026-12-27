@@ -81,12 +81,17 @@ namespace SigortaPro.UI
             var acik = System.Diagnostics.Process.GetProcessesByName(bu.ProcessName)
                 .FirstOrDefault(p => p.Id != bu.Id && p.MainWindowHandle != IntPtr.Zero);
             if (acik is null) return;
-            ShowWindow(acik.MainWindowHandle, 9); // 9 = SW_RESTORE
+            // Sadece simge durumundaysa geri aç; aksi halde tam ekran pencere küçülürdü.
+            if (IsIconic(acik.MainWindowHandle))
+                ShowWindow(acik.MainWindowHandle, 9); // 9 = SW_RESTORE
             SetForegroundWindow(acik.MainWindowHandle);
         }
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]
         private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool IsIconic(IntPtr hWnd);
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]
         private static extern bool SetForegroundWindow(IntPtr hWnd);
