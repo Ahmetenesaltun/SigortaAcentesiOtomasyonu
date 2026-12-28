@@ -74,7 +74,7 @@ Ardından `Kurulum\SigortaPro.iss` dosyası Inno Setup ile derlenir; çıktı `K
 
 ## Kaynak Koddan Kurulum (geliştirmek için)
 ### Gerekenler
-1. **Visual Studio 2022 veya üstü**, ".NET masaüstü geliştirme" iş yüküyle (.NET 10 SDK).
+1. **Visual Studio 2026**, ".NET masaüstü geliştirme" iş yüküyle (.NET 10 SDK).
 2. **SQL Server LocalDB** (Visual Studio ile birlikte gelir).
 3. **DevExpress 26.1** (30 günlük deneme sürümü yeterli): https://www.devexpress.com/products/try/
    Kurulumda en az **WinForms Controls** ve **Reporting for WinForms** seçilmelidir. Kurulum, paketlerin geleceği yerel NuGet kaynağını ("DevExpress 26.1 Local") kendisi ekler.
