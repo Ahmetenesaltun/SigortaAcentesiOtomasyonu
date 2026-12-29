@@ -99,7 +99,7 @@ namespace SigortaPro.UI.Formlar
             // 
             // btnAnaliz
             // 
-            btnAnaliz.Appearance.Font = new Font("Tahoma", 8.25F, FontStyle.Bold);
+            btnAnaliz.Appearance.Font = new Font("Tahoma", 10F, FontStyle.Bold);
             btnAnaliz.Appearance.Options.UseFont = true;
             btnAnaliz.Location = new Point(530, 8);
             btnAnaliz.Name = "btnAnaliz";
@@ -146,6 +146,7 @@ namespace SigortaPro.UI.Formlar
             // colPoliceNo
             // 
             colPoliceNo.Caption = "Poliçe No";
+            colPoliceNo.Width = 105;
             colPoliceNo.FieldName = "Police.PoliceNo";
             colPoliceNo.Name = "colPoliceNo";
             colPoliceNo.Visible = true;
@@ -154,6 +155,7 @@ namespace SigortaPro.UI.Formlar
             // colMusteri
             // 
             colMusteri.Caption = "Müşteri";
+            colMusteri.Width = 95;
             colMusteri.FieldName = "Police.Musteri.AdSoyad";
             colMusteri.Name = "colMusteri";
             colMusteri.Visible = true;
@@ -162,6 +164,7 @@ namespace SigortaPro.UI.Formlar
             // colTarih
             // 
             colTarih.Caption = "Hasar Tarihi";
+            colTarih.Width = 95;
             colTarih.DisplayFormat.FormatString = "dd.MM.yyyy";
             colTarih.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
             colTarih.FieldName = "Tarih";
@@ -181,6 +184,7 @@ namespace SigortaPro.UI.Formlar
             // colTutar
             // 
             colTutar.Caption = "Tahmini Tutar (TL)";
+            colTutar.Width = 135;
             colTutar.DisplayFormat.FormatString = "n2";
             colTutar.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             colTutar.FieldName = "TahminiTutar";

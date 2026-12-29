@@ -25,6 +25,8 @@ namespace SigortaPro.UI
             }
 
             ApplicationConfiguration.Initialize();
+            // Bütün ekranların yazı tipi tek yerden: varsayılan 8,25 punto projeksiyonda küçük kalıyordu.
+            WindowsFormsSettings.DefaultFont = new Font("Tahoma", 10F);
             UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI); // DevExpress tema
             DevExpress.XtraEditors.Controls.Localizer.Active = new TurkceLocalizer(); // Evet/Hayır/Tamam
             DevExpress.XtraGrid.Localization.GridLocalizer.Active = new TurkceGridLocalizer(); // Ara/Temizle

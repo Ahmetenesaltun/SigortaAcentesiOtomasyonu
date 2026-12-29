@@ -93,15 +93,15 @@ public class DashboardForm : XtraForm
         kart.LookAndFeel.UseDefaultLookAndFeel = false;
         kart.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
 
-        var lblBaslik = new LabelControl { Text = baslik, Location = new Point(12, 10), AutoSizeMode = LabelAutoSizeMode.None, Size = new Size(200, 20) };
+        var lblBaslik = new LabelControl { Text = baslik, Location = new Point(12, 8), AutoSizeMode = LabelAutoSizeMode.None, Size = new Size(200, 26) };
         lblBaslik.Appearance.ForeColor = Color.White;
-        lblBaslik.Appearance.Font = new Font("Segoe UI", 9.5f);
+        lblBaslik.Appearance.Font = new Font("Segoe UI", 11f);
 
-        deger.Location = new Point(12, 36);
+        deger.Location = new Point(12, 38);
         deger.AutoSizeMode = LabelAutoSizeMode.None;
         deger.Size = new Size(200, 60);
         deger.Appearance.ForeColor = Color.White;
-        deger.Appearance.Font = new Font("Segoe UI", 15f, FontStyle.Bold);
+        deger.Appearance.Font = new Font("Segoe UI", 16f, FontStyle.Bold);
         deger.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         deger.Appearance.TextOptions.VAlignment = VertAlignment.Top;
 

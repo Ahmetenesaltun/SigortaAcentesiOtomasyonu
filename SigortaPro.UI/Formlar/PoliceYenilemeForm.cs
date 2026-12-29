@@ -24,9 +24,9 @@ public class PoliceYenilemeForm : XtraForm
     private readonly GridView _view = new();
     private readonly SimpleButton _btnPoliceyiYenile = new()
     {
-        Text = "Poliçeyi Yenile (1 Yıl)", Location = new Point(10, 8), Size = new Size(170, 30)
+        Text = "Poliçeyi Yenile (1 Yıl)", Location = new Point(10, 8), Size = new Size(220, 38)
     };
-    private readonly LabelControl _lblBilgi = new() { Location = new Point(194, 16) };
+    private readonly LabelControl _lblBilgi = new() { Location = new Point(244, 18) };
 
     public PoliceYenilemeForm(PoliceServisi policeServisi)
     {
@@ -45,7 +45,7 @@ public class PoliceYenilemeForm : XtraForm
     {
         var panel = new PanelControl
         {
-            Dock = DockStyle.Top, Height = 46,
+            Dock = DockStyle.Top, Height = 54,
             BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         };
         panel.Controls.Add(_btnPoliceyiYenile);
